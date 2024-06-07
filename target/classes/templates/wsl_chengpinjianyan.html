@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="maximum-scale=1.0,minimum-scale=1.0,user-scalable=0,width=device-width,initial-scale=1.0"/>
+    <meta name="format-detection" content="telephone=no, email=no, date=no, address=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="apple-mobile-web-app-capable" content="yes"/>
+    <meta content="black" name="apple-mobile-web-app-status-bar-style">
+    <link href="/css/bksystem.css" rel="stylesheet" type="text/css"/>
+    <link href="/font/iconfont.css" rel="stylesheet" type="text/css"/>
+    <link href="/css/module.css" rel="stylesheet" type="text/css"/>
+    <link href="/css/pages.css" rel="stylesheet" type="text/css"/>
+    <title>成品检验</title>
+    <script src="/js/jquery-1.9.1.min.js" type="text/javascript"></script>
+    <script src="/js/jquery.nicescroll.js" type="text/javascript"></script>
+    <script src="/js/HUpages.js" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/decimal.js/10.3.1/decimal.min.js"></script>
+    <script src="/js/common.js" type="text/javascript"></script>
+
+</head>
+
+<body id="situation">
+<div class="pages-style">
+    <!--左侧菜单栏-->
+    <div class="bk-con-menu" id="bk-con-menu" style="overflow: auto">
+        <div class="menubtn">
+            <span class="close_btn samebtn"><i>隐藏</i></span>
+            <span class="show_btn samebtn"><i>显示</i></span>
+        </div>
+        <div class="operation mb15 align">
+            <button class="btn button_btn btn-green margin" type="button" onclick="clearData(); focusBarCode()" id="xzjy"><i class="iconfont">新增检验</i>&nbsp; </button><br>
+            <button class="btn button_btn btn-info margin" type="button" onclick="selectBarCode()"><i class="iconfont">获取条码信息</i>&nbsp; </button><br>
+            <label class="margin"><i class="iconfont">扫描条码</i></label><br>
+
+            <textarea class="textarea block width100b container" type="text" id="barCode" lang="en" autocomplete="off"></textarea><br>
+            <label class="margin"><i class="iconfont">检验类型</i></label><br>
+            <select class="textarea block width100b align" id="jytpye">
+                <option>数码印花</option>
+                <option>染色</option>
+            </select>
+
+
+            <label class="margin"><i class="iconfont">投放类型</i></label><br>
+            <select class="textarea block width100b align" id="dropType">
+                <option>自制</option>
+                <option selected>委外</option>
+            </select>
+
+        </div>
+        <div class="align">
+            <button class="btn button_btn btn-blue margin locked-button" type="button" onclick="saveCheckList()"  id="myButton"><i class="iconfont">提交检验</i>&nbsp; </button><br>
+        </div>
+<!--        <div class="align">-->
+<!--            <button  type="button" onclick="saveCheckList2()"  ><i class="iconfont">测试</i>&nbsp; </button><br>-->
+<!--        </div>-->
+        <div class="align">
+            <button class="btn button_btn btn-green margin" type="button" onclick=""  id="openHistoryButton"><i class="iconfont">金蝶检验单</i>&nbsp; </button><br>
+        </div>
+        <div class="align">
+            <button class="btn button_btn btn-green margin" type="button" onclick=""  id="recordCD"><i class="iconfont">记录疵点</i>&nbsp; </button><br>
+        </div>
+        <div class="containerDown">
+            <button class="btn button_btn btn-gray margin" type="button" onclick="printTemplate()"  id="printButton"><i class="iconfont">打印</i>&nbsp; </button><br>
+        </div>
+<!--        <div class="containerDown">-->
+<!--            <button class="btn button_btn btn-gray margin" type="button" onclick="printTemplate9()"  id="printButton9"><i class="iconfont">测试打印</i>&nbsp; </button><br>-->
+<!--        </div>-->
+        <div class="containerDown">
+            <button class="btn button_btn btn-gray margin" type="button" onclick="printAll()"  id="printButtonAll"><i class="iconfont">码单打印</i>&nbsp; </button><br>
+        </div>
+<!--        <div class="containerDown">-->
+<!--            <button class="btn button_btn btn-green margin" type="button"  id="ceshi"><i class="iconfont">测试</i>&nbsp; </button><br>-->
+<!--        </div>-->
+<!--        <div class="containerDown">-->
+<!--            <button class="btn button_btn btn-green margin" type="button"  id="ceshi"><i class="iconfont">打开系统键盘</i>&nbsp; </button><br>-->
+<!--        </div>-->
+
+<!--        <input type="text" id="myInput" />-->
+        <a href="Webshell://zsj" id = "trigger" style="display: none">parma1</a>
+
+    </div>
+    <!--右侧内容-->
+    <div class="bk-con-message message-section" id="iframe_box" style="width: 100%; height: 100%;overflow: auto">
+        <!--编辑内容-->
+        <div class="operation5  mb5">
+            <div class="container block">
+                <label class="margin5 containerRight">检验单号</label>
+                <textarea class="textarea" type="text" onclick="" id="checkNumber" disabled></textarea>
+
+                <label class="margin5 containerRight">物料编号</label>
+                <textarea class="textarea" type="text" onclick="" id="materialNumber" disabled></textarea>
+
+                <label class="margin5 containerRight">物料名称</label>
+                <textarea class="textarea" type="text" onclick="" id="materialName" disabled></textarea>
+
+                <label class="margin5 containerRight">规格型号</label>
+                <textarea class="textarea" type="text" onclick="" id="doorWidth" disabled></textarea>
+
+                <label class="margin5 containerRight">辅助属性</label>
+                <textarea class="textarea" type="text" onclick="" id="color" disabled></textarea>
+
+                <label class="margin5 containerRight">花号</label>
+                <textarea class="textarea" type="text" onclick="" id="flNumber" disabled></textarea>
+            </div>
+            <div class="container block">
+                <label class="margin5 containerRight">花型描述</label>
+                <textarea class="textarea" type="text" onclick="" id="flNote" disabled></textarea>
+
+                <label class="margin5 containerRight">检验员</label>
+                <select class="width174 align" id="checker" size="1">
+                </select>
+
+                <label class="margin5 containerRight">难度</label>
+                <select class="width174 align" id="difficulty">
+                    <option>一级</option>
+                    <option>二级</option>
+                </select>
+
+                <label class="margin5 containerRight">缸号</label>
+                <textarea class="textarea" type="text" onclick="" id="gangNumber" ></textarea>
+
+                <label class="margin5 containerRight">计划跟踪号</label>
+                <textarea class="textarea" type="text" onclick="" id="salOrderBillNo" disabled></textarea>
+            </div>
+
+        </div>
+        <!--编辑内容-->
+        <div class="operation5  mb5 " id="disable1">
+            <div class="container block ">
+                <label class="margin5 containerRight "style="width: 40px;">实测值</label>
+                <textarea class="textarea2" type="text" onclick="" id="actualValue" onfocus="setNumberInput(this) " onblur="setThValue('actualValue_th','actualValue',this) "></textarea>
+                <label class="margin5 containerRight" style="width: 80px;">  全门幅 </label>
+                <textarea class="textarea2" type="text" onclick="" id="doorWidthAll1" onfocus="setNumberInput(this)" onblur="setThValue('doorWidthAll1_th','doorWidthAll1',this)" style="margin-right: 20px;"></textarea>
+                <textarea class="textarea2" type="text" onclick="" id="doorWidthAll2" onfocus="setNumberInput(this)" onblur="setThValue('doorWidthAll2_th','doorWidthAll2',this)" style="margin-right: 20px;"></textarea>
+                <textarea class="textarea2" type="text" onclick="" id="doorWidthAll3" onfocus="setNumberInput(this)" onblur="setThValue('doorWidthAll3_th','doorWidthAll3',this)" style="margin-right: 20px;"></textarea>
+                <label class="margin5 containerRight disabled">卷合格判定</label>
+                <select class="width174 align textarea2" id="isPass" onclick="setThValue('isPass_th','isPass',this)">
+                    <option>合格</option>
+                    <option>让步接收</option>
+                    <option>返修</option>
+                    <option>报废</option>
+                </select><br>
+            </div>
+
+
+
+
+            <div class=" container block">
+                <label class="margin5 containerRight " style="width: 40px;">份数</label>
+                <textarea class="textarea2" type="text"  onclick="" id="pcsNum" onfocus="setNumberInput(this)" onblur="setThValue('pcsNum_th','pcsNum',this)"></textarea>
+
+                <label class="margin5 containerRight" style="width: 80px;">有效门幅</label>
+                    <textarea class="textarea2" type="text" onclick="" id="doorWidthAvailable1" onfocus="setNumberInput(this)" onblur="setThValue('doorWidthAvailable1_th','doorWidthAvailable1',this)" style="margin-right: 20px;"></textarea>
+                    <textarea class="textarea2" type="text" onclick="" id="doorWidthAvailable2" onfocus="setNumberInput(this)" onblur="setThValue('doorWidthAvailable2_th','doorWidthAvailable2',this)" style="margin-right: 20px;"></textarea>
+                    <textarea class="textarea2" type="text" onclick="" id="doorWidthAvailable3" onfocus="setNumberInput(this)" onblur="setThValue('doorWidthAvailable3_th','doorWidthAvailable3',this)" style="margin-right: 20px;"></textarea>
+                <label class="margin5 containerRight ">纬弓/纬斜高度</label>
+                <textarea class="textarea2" type="text" onclick="" id="textValue" onfocus="setNumberInput(this)" onblur="setThValue('textValue_th','textValue',this)"></textarea>
+
+            </div>
+        </div>
+
+        <div class="operation5  mb5 " id="disable2">
+            <div class="container block abc">
+
+                <label class="margin5 containerRight ">与参考样</label>
+                <input class="textarea2" type="checkbox" name="andExample" id="isAndExample" onclick="setThValue('isAndExample_th','isAndExample',this)">
+                <label for="isAndExample">符合</label>
+                <select class="textarea2" id="andExample" onclick="setThValue('andExample_th','andExample',this)" >
+                    <option></option>
+                    <option>1</option>
+                    <option>1-2</option>
+                    <option>2</option>
+                    <option>2-3</option>
+                    <option>3</option>
+                    <option>3-4</option>
+                    <option>4</option>
+                    <option>4-5</option>
+                    <option>5</option>
+                </select>
+
+
+                <span class="space"></span>
+
+
+                <label class="margin5 containerRight ">卷内边中差</label>
+                <input class="textarea2" type="checkbox" name="andExample" id="isJNBZC" onclick="setThValue('isJNBZC_th','isJNBZC',this)"><label for="isJNBZC">符合</label>
+                <select class="textarea2" id="JNBZC" onclick="setThValue('JNBZC_th','JNBZC',this)">
+                    <option></option>
+                    <option>1</option>
+                    <option>1-2</option>
+                    <option>2</option>
+                    <option>2-3</option>
+                    <option>3</option>
+                    <option>3-4</option>
+                    <option>4</option>
+                    <option>4-5</option>
+                    <option>5</option>
+                </select>
+
+                <span class="space"></span>
+
+                <label class="margin5 containerRight">卷内头尾差</label>
+                <input class="textarea2" type="checkbox" name="andExample" id="isJNTWC" onclick="setThValue('isJNTWC_th','isJNTWC',this)"><label for="isJNTWC">符合</label>
+                <select class="textarea2" id="JNTWC" onclick="setThValue('JNTWC_th','JNTWC',this)">
+                    <option></option>
+                    <option>1</option>
+                    <option>1-2</option>
+                    <option>2</option>
+                    <option>2-3</option>
+                    <option>3</option>
+                    <option>3-4</option>
+                    <option>4</option>
+                    <option>4-5</option>
+                    <option>5</option>
+                </select>&nbsp;&nbsp;
+                <button type="button" onclick="shuazhi()" id="shuazhi" style="
+                        background-color: #d7252500;
+                        color: #333;
+                        padding: 0px 0px;
+                        border-radius: 5px;
+                    ">复制</button>
+
+                <label class="margin5 width64 containerRight">备注</label>
+                <textarea class="textarea textarea2" type="text" onclick="" id="remark" onfocus="setNumberInput(this)" onblur="setThValue('remark_th','remark',this)"></textarea>
+
+            </div>
+
+        </div>
+
+        <!-- 标签页 -->
+        <ul>
+            <li><button href="#" id="tab1">卷明细信息</button><button href="#" id="tab2">卷疵点信息</button></li>
+        </ul>
+
+        <!--        列表内容-->
+        <!--<div class="page_content clearfix mb15 table-module tableDiv" >-->
+        <div class=" clearfix mb15 table-module tableDiv" style="height: 390px;"><!--style="overflow:auto;"-->
+            <table class="gallery table table_list table_striped table-bordered " id="mainTable">
+                <thead>
+                <tr>
+                    <th>米数</th>
+                    <th>卷号<button type="button" onclick="autojuanhao()" id="autojuanhao" style="
+                        background-color: #d7252500;
+                        color: #333;
+                        padding: 0px 0px;
+                        border-radius: 5px;
+                    ">自动排序</button></th>
+                    <th>条码</th>
+                    <th>份数</th>
+                    <th class="tab-content">实测值</th>
+                    <th class="tab-content">份数</th>
+                    <th class="tab-content">纬弓/纬斜高度</th>
+                    <th class="tab-content">全门幅1</th>
+                    <th class="tab-content">全门幅2</th>
+                    <th class="tab-content">全门幅3</th>
+                    <th class="tab-content">有效门幅1</th>
+                    <th class="tab-content">有效门幅2</th>
+                    <th class="tab-content">有效门幅3</th>
+                    <th >备注</th>
+                    <th class="tab-content">卷合格判定</th>
+                    <th class="tab-content">与参考样</th>
+                    <th class="tab-content">与参考样值</th>
+                    <th class="tab-content">卷内边中差</th>
+                    <th class="tab-content">卷内边中差值</th>
+                    <th class="tab-content">卷内头尾差</th>
+                    <th class="tab-content">卷内头尾差值</th>
+
+                </tr>
+                </thead>
+
+                <tbody id="table-body">
+
+                </tbody>
+            </table>
+
+            <table class="gallery table table_list table_striped table-bordered tab-content" id="subTable">
+                <thead>
+                <tr>
+                    <th>疵点名称</th>
+                    <th>位置</th>
+                    <th>米数</th>
+                    <th>个数</th>
+                    <th>疵点分值</th>
+                    <th>疵点总</th>
+                    <th class="tab-content">条码</th>
+
+                </tr>
+                </thead>
+                <tbody id="sub-table-body">
+
+                </tbody>
+            </table>
+        </div>
+        <div class="margin total">
+            <dev class="total1">
+                <label>总卷数：<span id="totalRow" >0</span></label>
+            </dev>
+            <dev class="total1">
+                <label>&nbsp;&nbsp;合计：<span id="total" >0</span></label>
+            </dev>
+            <dev class="total2">
+                <button class="btn button_btn btn-green margin" type="button" onclick="" id="addRow"><i class="iconfont ">新增卷</i>&nbsp; </button>
+                <button class="btn button_btn btn-yellow margin" type="button" onclick="" id="killRow"><i class="iconfont">结束卷</i> </button>
+                <button class="btn button_btn btn-danger margin" type="button" onclick="" id="deleteRow"><i class="iconfont">删除卷</i>&nbsp; </button>
+            </dev>
+        </div>
+
+    </div>
+
+
+
+    <!--    <div class="bk-con-menu" id="bk-con-menu2" >-->
+    <!--        <div class="operation mb15 align">-->
+    <!--            <button class="btn button_btn btn-gray margin" type="button" onclick=""  id="printButton"><i class="iconfont">打印</i>&nbsp; </button><br>-->
+    <!--            <input type="text" id="numericInput">-->
+    <!--            <div id="virtualKeyboard" style="display: none;">-->
+    <!--                &lt;!&ndash; 创建虚拟数字键盘按钮 &ndash;&gt;-->
+    <!--                <button>1</button>-->
+    <!--                <button>2</button>-->
+    <!--                <button>3</button><br>-->
+
+    <!--                <button>4</button>-->
+    <!--                <button>5</button>-->
+    <!--                <button>6</button><br>-->
+
+    <!--                <button>7</button>-->
+    <!--                <button>8</button>-->
+    <!--                <button>9</button><br>-->
+
+    <!--                <button>.</button>-->
+    <!--                <button>0</button>-->
+    <!--                <button>X</button>-->
+    <!--                &lt;!&ndash; 其他数字按钮... &ndash;&gt;-->
+    <!--            </div>-->
+    <!--        </div>-->
+    <!--    </div>-->
+
+</div>
+</body>
+</html>
+
+<script src="/js/checkList_CPJY.js"></script>
+

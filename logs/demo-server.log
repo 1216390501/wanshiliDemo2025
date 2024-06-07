@@ -1,0 +1,82 @@
+2024-05-17 09:08:39.441  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Starting KingdeetofeishuApplication on Anker with PID 30496 (C:\Users\12163\Desktop\zsj\Wanshilidemo\target\classes started by 12163 in C:\Users\12163\Desktop\zsj\wanshiliDemo)
+2024-05-17 09:08:39.467  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : The following profiles are active: test
+2024-05-17 09:08:39.522  INFO 30496 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2024-05-17 09:08:39.522  INFO 30496 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2024-05-17 09:08:40.926  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8090 (http)
+2024-05-17 09:08:40.936  INFO 30496 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-05-17 09:08:40.936  INFO 30496 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.41]
+2024-05-17 09:08:41.072  INFO 30496 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2024-05-17 09:08:41.072  INFO 30496 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1549 ms
+2024-05-17 09:08:41.332  INFO 30496 --- [restartedMain] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2024-05-17 09:08:41.401  INFO 30496 --- [restartedMain] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2024-05-17 09:08:41.857  INFO 30496 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2024-05-17 09:08:41.861  INFO 30496 --- [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 14 endpoint(s) beneath base path '/actuator'
+2024-05-17 09:08:41.903  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8090 (http) with context path ''
+2024-05-17 09:08:41.914  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Started KingdeetofeishuApplication in 2.906 seconds (JVM running for 4.626)
+2024-05-17 09:08:42.233  INFO 30496 --- [RMI TCP Connection(1)-172.16.52.160] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2024-05-17 09:08:42.234  INFO 30496 --- [RMI TCP Connection(1)-172.16.52.160] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2024-05-17 09:08:42.238  INFO 30496 --- [RMI TCP Connection(1)-172.16.52.160] o.s.web.servlet.DispatcherServlet        : Completed initialization in 4 ms
+2024-05-17 09:09:21.845  INFO 30496 --- [http-nio-8090-exec-8] c.c.k.apiRequst.KingdeeApi               : 金蝶登录接口返回得cookie[ASP.NET_SessionId=h053c2vqupfoutmawpx4sqfz, kdservice-sessionid=05e9accb-9b69-487c-bc06-6fad12c8954d]
+2024-05-17 09:09:21.858 ERROR 30496 --- [http-nio-8090-exec-8] c.c.k.apiRequst.KingdeeApi               : 登录失败
+2024-05-17 09:09:21.858  INFO 30496 --- [http-nio-8090-exec-8] c.c.k.apiRequst.KingdeeApi               : 金蝶单据查询接口开始工作。。。。。。。。
+2024-05-17 09:09:21.948  INFO 30496 --- [http-nio-8090-exec-8] c.c.k.apiRequst.KingdeeApi               : 金蝶单据查询的响应json: [[{"Result":{"ResponseStatus":{"ErrorCode":500,"IsSuccess":false,"Errors":[{"FieldName":null,"Message":"会话信息已丢失，请重新登录","DIndex":0}],"SuccessEntitys":[],"SuccessMessages":[],"MsgCode":1}}}]]
+2024-05-17 09:09:27.326  INFO 30496 --- [Thread-10] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2024-05-17 09:09:38.387  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Starting KingdeetofeishuApplication on Anker with PID 30496 (C:\Users\12163\Desktop\zsj\Wanshilidemo\target\classes started by 12163 in C:\Users\12163\Desktop\zsj\wanshiliDemo)
+2024-05-17 09:09:38.388  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : The following profiles are active: test
+2024-05-17 09:09:38.794  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8090 (http)
+2024-05-17 09:09:38.795  INFO 30496 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-05-17 09:09:38.795  INFO 30496 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.41]
+2024-05-17 09:09:38.832  INFO 30496 --- [restartedMain] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2024-05-17 09:09:38.832  INFO 30496 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 438 ms
+2024-05-17 09:09:38.903  INFO 30496 --- [restartedMain] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2024-05-17 09:09:38.918  INFO 30496 --- [restartedMain] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2024-05-17 09:09:39.086  INFO 30496 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2024-05-17 09:09:39.089  INFO 30496 --- [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 14 endpoint(s) beneath base path '/actuator'
+2024-05-17 09:09:39.105  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8090 (http) with context path ''
+2024-05-17 09:09:39.111  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Started KingdeetofeishuApplication in 0.789 seconds (JVM running for 61.822)
+2024-05-17 09:09:39.113  INFO 30496 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2024-05-17 09:09:44.821  INFO 30496 --- [Thread-21] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2024-05-17 09:09:45.061  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Starting KingdeetofeishuApplication on Anker with PID 30496 (C:\Users\12163\Desktop\zsj\Wanshilidemo\target\classes started by 12163 in C:\Users\12163\Desktop\zsj\wanshiliDemo)
+2024-05-17 09:09:45.061  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : The following profiles are active: test
+2024-05-17 09:09:45.511  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8090 (http)
+2024-05-17 09:09:45.511  INFO 30496 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-05-17 09:09:45.512  INFO 30496 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.41]
+2024-05-17 09:09:45.542  INFO 30496 --- [restartedMain] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2024-05-17 09:09:45.542  INFO 30496 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 476 ms
+2024-05-17 09:09:45.592  INFO 30496 --- [restartedMain] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2024-05-17 09:09:45.604  INFO 30496 --- [restartedMain] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2024-05-17 09:09:45.778  INFO 30496 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2024-05-17 09:09:45.780  INFO 30496 --- [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 14 endpoint(s) beneath base path '/actuator'
+2024-05-17 09:09:45.792  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8090 (http) with context path ''
+2024-05-17 09:09:45.797  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Started KingdeetofeishuApplication in 0.815 seconds (JVM running for 68.508)
+2024-05-17 09:09:45.798  INFO 30496 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2024-05-17 09:13:31.033  INFO 30496 --- [Thread-29] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2024-05-17 09:13:37.367  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Starting KingdeetofeishuApplication on Anker with PID 30496 (C:\Users\12163\Desktop\zsj\Wanshilidemo\target\classes started by 12163 in C:\Users\12163\Desktop\zsj\wanshiliDemo)
+2024-05-17 09:13:37.367  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : The following profiles are active: dev
+2024-05-17 09:13:37.662  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8091 (http)
+2024-05-17 09:13:37.662  INFO 30496 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-05-17 09:13:37.662  INFO 30496 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.41]
+2024-05-17 09:13:37.691  INFO 30496 --- [restartedMain] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2024-05-17 09:13:37.691  INFO 30496 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 320 ms
+2024-05-17 09:13:37.735  INFO 30496 --- [restartedMain] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2024-05-17 09:13:37.744  INFO 30496 --- [restartedMain] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2024-05-17 09:13:37.868  INFO 30496 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2024-05-17 09:13:37.870  INFO 30496 --- [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 14 endpoint(s) beneath base path '/actuator'
+2024-05-17 09:13:37.884  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8091 (http) with context path ''
+2024-05-17 09:13:37.888  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Started KingdeetofeishuApplication in 0.573 seconds (JVM running for 300.599)
+2024-05-17 09:13:37.890  INFO 30496 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged
+2024-05-17 09:13:43.065  INFO 30496 --- [Thread-34] o.s.s.concurrent.ThreadPoolTaskExecutor  : Shutting down ExecutorService 'applicationTaskExecutor'
+2024-05-17 09:13:43.261  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Starting KingdeetofeishuApplication on Anker with PID 30496 (C:\Users\12163\Desktop\zsj\Wanshilidemo\target\classes started by 12163 in C:\Users\12163\Desktop\zsj\wanshiliDemo)
+2024-05-17 09:13:43.261  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : The following profiles are active: dev
+2024-05-17 09:13:43.656  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8091 (http)
+2024-05-17 09:13:43.657  INFO 30496 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2024-05-17 09:13:43.657  INFO 30496 --- [restartedMain] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.41]
+2024-05-17 09:13:43.686  INFO 30496 --- [restartedMain] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2024-05-17 09:13:43.687  INFO 30496 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 423 ms
+2024-05-17 09:13:43.737  INFO 30496 --- [restartedMain] o.s.s.concurrent.ThreadPoolTaskExecutor  : Initializing ExecutorService 'applicationTaskExecutor'
+2024-05-17 09:13:43.748  INFO 30496 --- [restartedMain] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page template: index
+2024-05-17 09:13:43.920  INFO 30496 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2024-05-17 09:13:43.923  INFO 30496 --- [restartedMain] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 14 endpoint(s) beneath base path '/actuator'
+2024-05-17 09:13:43.934  INFO 30496 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8091 (http) with context path ''
+2024-05-17 09:13:43.939  INFO 30496 --- [restartedMain] c.c.k.KingdeetofeishuApplication         : Started KingdeetofeishuApplication in 0.719 seconds (JVM running for 306.65)
+2024-05-17 09:13:43.940  INFO 30496 --- [restartedMain] .ConditionEvaluationDeltaLoggingListener : Condition evaluation unchanged

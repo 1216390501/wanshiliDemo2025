@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>检验单</title>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+    }
+
+    .sidebar {
+      width: 200px;
+      float: left;
+    }
+
+    .content {
+      margin-left: 220px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    th, td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+
+    input[type="text"]{
+      width: 100%;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    select {
+      width: 100%;
+      padding: 7px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    input[type="date"] {
+      width: 100%;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 3px;
+    }
+
+    input[readonly] {
+      background-color: #e9e9e9;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+<div class="sidebar">
+  <h1>导航栏</h1>
+  <th>
+    <tr>只读的扫描条码</tr>
+    <input type="text" id="scannb" disabled>
+    <tr for="inspectionType">检验类型</tr>
+    <select>
+      <option value="1" >类型1</option>
+      <option value="2" selected>类型2</option>
+    </select>
+    <tr>难度</tr>
+    <select>
+      <option value="1" >难度1</option>
+      <option value="2" selected>难度2</option>
+    </select>
+    <tr>卷合格判定</tr>
+    <select>
+      <option value="1" >判定1</option>
+      <option value="2" selected>判定2</option>
+    </select>
+  </th>
+</div>
+
+<div class="content">
+  <h1>表头信息</h1>
+  <table>
+    <tr>
+      <th>打卷单号</th>
+      <th>品名</th>
+      <th>订单号</th>
+      <th>门幅</th>
+      <th>单据日期</th>
+      <th>加载单号</th>
+      <th>批/缸号</th>
+      <th>品号</th>
+      <th>颜色</th>
+      <th>检验类型</th>
+      <th>检验员</th>
+      <th>难度</th>
+    </tr>
+    <tr>
+      <td><input type="text" id="billno"></td>
+      <td><input type="text" id="googsname"></td>
+      <td><input type="text" id="oderno"></td>
+      <td><input type="text" id="larghezza"></td>
+      <td><input type="date" id="billdate"></td>
+      <td>
+        <select id="downloadno">
+          <option value="1">单号1</option>
+          <option value="2" selected="selected">单号2</option>
+        </select>
+      </td>
+      <td><input type="text" id="batch"></td>
+      <td>
+        <select id="articleno">
+          <option value="1">品号1</option>
+          <option value="2" selected="selected">品号2</option>
+        </select>
+      </td>
+      <td><input type="text" id="colour"></td>
+      <td>
+        <select id="type">
+          <option value="1">类型1</option>
+          <option value="2">类型2</option>
+        </select>
+      </td>
+      <td>
+        <select id="user">
+          <option value="1">坯布1</option>
+          <option value="2">坯布2</option>
+        </select>
+      </td>
+      <td>
+        <select id="difficulty">
+          <option value="1">难度1</option>
+          <option value="2">难度2</option>
+        </select>
+      </td>
+    </tr>
+  </table>
+
+  <h1>明细卷信息</h1>
+  <table>
+    <tr>
+      <th>米数</th>
+      <th>卷号</th>
+      <th>卷数</th>
+      <th>条码</th>
+      <th>面料问题描述</th>
+    </tr>
+    <tr>
+      <td><input type="text" id="length"></td>
+      <td><input type="text" id="rollNo" readonly></td>
+      <td><input type="text" id="rollacount" readonly></td>
+
+      <td>
+        <input type="text" id="barcode" readonly value="">
+      </td>
+      <td><input type="text" id="description"></td>
+    </tr>
+  </table>
+
+  <button onclick="generateRollNo()">新增卷号</button>
+
+  <script>
+      // 自动生成卷号
+      var rollCounter = 1;
+      function generateRollNo() {
+        var rollNo = rollCounter.toString().padStart(2, '0');
+        rollCounter++;
+        document.getElementById("rollNo").value = rollNo;
+        document.getElementById("barcode").value = document.getElementById("inspectionNo").value + rollNo;
+      }
+    </script>
+</div>
+</body>
+</html>
