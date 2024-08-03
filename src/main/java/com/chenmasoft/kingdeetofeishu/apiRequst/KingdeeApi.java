@@ -33,6 +33,7 @@ public class KingdeeApi {
 //登录 ，十分钟登陆一次
     public String login() {
         Date dNow = new Date( );
+
         if (Cookie.getCookStr()==null||Cookie.getNowDate()==null|| dNow.getTime()-  Cookie.getNowDate().getTime()>1000000)
         {
             loginWait();
@@ -123,23 +124,16 @@ public class KingdeeApi {
 //    }
     //金蝶保存接口
     public JSONObject kingdeeSave(Form form){
-        long startTime0 = System.currentTimeMillis();
         login();
-        log.info("金蝶保存接口开始工作。。。。。。。。");
-        long startTime1 = System.currentTimeMillis();
 
-          String formStr=JSON.toJSONString(form);
-        long startTime2 = System.currentTimeMillis();
-        log.info("金蝶保存接口保存的请求json: "+formStr);
-        long startTime3 = System.currentTimeMillis();
+
+        String formStr=JSON.toJSONString(form);
+
         HttpResponse formSave = HttpRequest.post(serverurl+"Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.Save.common.kdsvc")
                 .cookie(Cookie.getCookStr()).body(formStr).execute();
-        log.info("金蝶保存接口保存的响应json: "+formSave.body());
-        long startTime4 = System.currentTimeMillis();
+
         JSONObject formSavejsonObject = JSON.parseObject(formSave.body());
 
-        long startTime5 = System.currentTimeMillis();
-        log.info("用时: "+startTime0+"----"+startTime1+"----"+startTime2+"----"+startTime3+"----"+startTime4+"----"+startTime5);
 
         return formSavejsonObject;
 

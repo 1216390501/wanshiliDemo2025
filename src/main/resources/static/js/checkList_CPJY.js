@@ -36,6 +36,9 @@ var checker = document.getElementById("checker");
 var receiveFid = "";
 var receiveFEntryId = "";
 
+var valitatorFlag=true;
+
+
 // 获取标签页元素
 var tab1 = document.getElementById("tab1");
 var tab2 = document.getElementById("tab2");
@@ -244,7 +247,8 @@ function checkEnter(event, barCode) {
 }
 
 function selectBarCode(){//获取条形码信息
-
+    $('#myButton').prop('disabled', false).removeClass('disabled');
+    valitatorFlag=true;
     var currentDate = new Date();
 
 // 获取年、月、日、时、分、秒
@@ -804,6 +808,27 @@ function showData2(data) {
 
 var isClick = true;
 function saveCheckList(){//提交校验
+    var isSaveValidate=true;
+    var checkNumberElement = document.getElementById("checkNumber").value;console.log(checkNumberElement);
+    if($('#dropType').val() === "自制" && valitatorFlag) {
+        var tableRows = document.querySelectorAll("#table-body tr");
+
+        for (var i = 0; i < tableRows.length; i++) {
+            var mishuElement = tableRows[i].querySelector("#mishu");
+            if (mishuElement) {
+                var backgroundColor = window.getComputedStyle(mishuElement).getPropertyValue('background-color');
+                if (backgroundColor !== 'rgba(38, 255, 0, 0.53)') {
+                    isSaveValidate=false;
+                    alert("请检查所有卷是否检验");
+                    $('#myButton').prop('disabled', false).removeClass('disabled');
+                    break;
+                }
+            }
+        }
+    }
+
+
+
     if(isClick) {
         //定时器
         isClick = false;
@@ -814,120 +839,7 @@ function saveCheckList(){//提交校验
         alert("请不要短时间内重复点击按钮")
         return;
     }
-    // 锁定按钮
-    $('#myButton').prop('disabled', true).addClass('disabled');
-    // var barCode = document.getElementById("barCode");
-    // var checkListArray = [];
-    // var checkListCdArray = [];
-    //
-    // // 遍历每一行
-    // $("#table-body tr").each(function() {//table-body表单的分录行tr
-    //     var meter = $(this).find("td:eq(0)").text();//第一个字段
-    //     var seq = $(this).find("td:eq(1)").text();
-    //     var barCode = $(this).find("td:eq(2)").text();
-    //     var note = $(this).find("td:eq(3)").text();
-    //      actualValue_th= $(this).find("td:eq(4)").text();//实测值
-    //      pcsNum_th= $(this).find("td:eq(5)").text();//份数
-    //      textValue_th= $(this).find("td:eq(6)").text();//纬弓/纬斜高度
-    //      doorWidthAll1_th= $(this).find("td:eq(7)").text();//全门幅1
-    //      doorWidthAll2_th= $(this).find("td:eq(8)").text();//全门幅2
-    //      doorWidthAll3_th= $(this).find("td:eq(9)").text();//全门幅3
-    //      doorWidthAvailable1_th= $(this).find("td:eq(10)").text();//有效门幅1
-    //      doorWidthAvailable2_th= $(this).find("td:eq(11)").text();//有效门幅2
-    //      doorWidthAvailable3_th= $(this).find("td:eq(12)").text();//有效门幅3
-    //      remark_th= $(this).find("td:eq(13)").text();//备注
-    //      isPass_th= $(this).find("td:eq(14)").text();//卷合格判定
-    //      isAndExample_th= $(this).find("td:eq(15)").text();//是否与参考样
-    //      andExample_th= $(this).find("td:eq(16)").text();//与参考样
-    //      isJNBZC_th= $(this).find("td:eq(17)").text();//是否卷内边中差
-    //      JNBZC_th= $(this).find("td:eq(18)").text();//卷内边中差
-    //      isJNTWC_th= $(this).find("td:eq(19)").text();//是否卷内头尾差
-    //      JNTWC_th= $(this).find("td:eq(20)").text();//卷内头尾差
-    //      FentryId= $(this).find("td:eq(21)").text();//工序的分录id
-    //      FFinishQty= $(this).find("td:eq(22)").text();//完工数量
-    //      FAuxPropId= $(this).find("td:eq(23)").text();//辅助属性
-    //
-    //     checkListArray.push({
-    //         meter: meter,
-    //         seq: seq,
-    //         barCode: barCode,
-    //         note: note,
-    //
-    //         actualValue_th: actualValue_th,
-    //         pcsNum_th: pcsNum_th,
-    //         actualValue_th: actualValue_th,
-    //         textValue_th: textValue_th,
-    //         doorWidthAll1_th: doorWidthAll1_th,
-    //         doorWidthAll2_th: doorWidthAll2_th,
-    //         doorWidthAll3_th: doorWidthAll3_th,
-    //         doorWidthAvailable1_th: doorWidthAvailable1_th,
-    //         doorWidthAvailable2_th: doorWidthAvailable2_th,
-    //         doorWidthAvailable3_th: doorWidthAvailable3_th,
-    //         remark_th: remark_th,
-    //         isPass_th: isPass_th,
-    //         isAndExample_th: isAndExample_th,
-    //         andExample_th: andExample_th,
-    //         isJNBZC_th: isJNBZC_th,
-    //         JNBZC_th: JNBZC_th,
-    //         isJNTWC_th: isJNTWC_th,
-    //         JNTWC_th: JNTWC_th,
-    //         FentryId: FentryId,
-    //         FFinishQty: FFinishQty,
-    //         FAuxPropId: FAuxPropId,
-    //
-    //     })
-    //
-    // });
-    // //疵点列表
-    // $("#sub-table-body tr").each(function() {//table-body表单的分录行tr
-    //         cdname = $(this).find("td:eq(0)").text();//疵点名称
-    //         local = $(this).find("td:eq(1)").text();//位置local
-    //         cdlenth = $(this).find("td:eq(2)").text();//米数
-    //         score = $(this).find("td:eq(3)").text();//个数
-    //         cdvalue = $(this).find("td:eq(4)").text();//疵点值
-    //         count = $(this).find("td:eq(5)").text();//总
-    //         barCode = $(this).find("td:eq(6)").text();//对应条码
-    //
-    //         checkListCdArray.push({
-    //             cdname: cdname,
-    //             local: local,
-    //             cdlenth: cdlenth,
-    //             score: score,
-    //             cdvalue: cdvalue,
-    //             count: count,
-    //             barCode: barCode,
-    //
-    //         })
-    //
-    //     });
-    //
-    // var checkNumber = $("#checkNumber").val();
-    //
-    // var checkList = {
-    //     materialNumber: $("#materialNumber").val(),
-    //     materialName: $("#materialName").val(),
-    //     specification: $("#doorWidth").val(),
-    //     orgNumber: orgNumber,
-    //     unitNumber: unitNumber,
-    //     billTypeNumber: billTypeNumber,
-    //     supplierNumber: supplierNumber,
-    //     auxPropId: auxPropId,
-    //     lotNumber: lotNumber,
-    //     extAuxUnitNumber: extAuxUnitNumber,
-    //     qty6: qty6,
-    //     baseUnitNumber: baseUnitNumber,
-    //     actReceiveQty: actReceiveQty,
-    //     fid: checkNumber,
-    //     receiveFid: receiveFid,
-    //     receiveFEntryId: receiveFEntryId,
-    //     checkListArray: checkListArray,
-    //     checkListCdArray:checkListCdArray,
-    //     checkerNumber: $("#checker").val(),
-    //     sourceBillNo: $("#salOrderBillNo").val(),
-    //     gangNumber: $("#gangNumber").val(),//缸号
-    //     jylx:$("#jytpye").val(),
-    //     tflx:$("#dropType").val()
-    //     };
+
 
     var barCode = document.getElementById("barCode");
     var checkListArray = [];
@@ -969,6 +881,7 @@ function saveCheckList(){//提交校验
         if($('#dropType').val() === "委外") {
             FentryId=receiveFEntryId;//工序的分录id
         }else{
+
             FentryId= $(this).find("td:eq(21)").text();//工序的分录id
         }
         // FFinishQty= $(this).find("td:eq(22)").text();//完工数量
@@ -1071,7 +984,9 @@ function saveCheckList(){//提交校验
 
 
     };
-    if(checkNumber !== "" && flagmi) {
+    if(checkNumber !== "" && flagmi && isSaveValidate) {
+        // 锁定按钮
+        $('#myButton').prop('disabled', true).addClass('disabled');
         console.log('上传数据包：'+JSON.stringify(checkList));
         $.ajax({
             type: "post",
@@ -1097,7 +1012,7 @@ function saveCheckList(){//提交校验
                                     alert("上传成功！");
                                     clearData();
                                     // 解锁按钮并删除样式类
-                                    $('#myButton').prop('disabled', false).removeClass('disabled');
+                                    // $('#myButton').prop('disabled', false).removeClass('disabled');
                                     // 解锁按钮
                                     $('#killRow').prop('disabled', false);
 
@@ -1118,15 +1033,16 @@ function saveCheckList(){//提交校验
                     }
                 } else {
                     var errors = data["Result"]["ResponseStatus"]["Errors"][0]["Message"]
+                    $('#myButton').prop('disabled', false).removeClass('disabled');
                     alert(errors);
                 }
             },
             error: function (msg) {
                 alert("ajax连接异常：" + msg);
+                $('#myButton').prop('disabled', false).removeClass('disabled');
             }
         });
     }
-
 }
 
 
@@ -1805,10 +1721,12 @@ killRow.addEventListener("click", function() {
                 $('#killRow').prop('disabled', false);
                 var clickedElements = document.querySelectorAll('.clicked');
 
-                // 为每个元素设置绿色背景色
-                clickedElements.forEach(function(element) {
-                    element.style.backgroundColor = 'rgba(38,255,0,0.53)';
-                });
+                if($('#dropType').val() === "自制") {
+                    // 为每个元素设置绿色背景色
+                    clickedElements.forEach(function (element) {
+                        element.style.backgroundColor = 'rgba(38,255,0,0.53)';
+                    });
+                }
             },
             error: function (msg) {
                 alert("ajax连接异常：" + msg);
@@ -2962,6 +2880,7 @@ function openHistoryPopup() {
 // });
 // 填充当前表格内容
 function fillCurrentTable(details) {
+    valitatorFlag=false;
     // 解锁按钮
     $('#killRow').prop('disabled', false);
     addRow.disabled = false; // 启用按钮

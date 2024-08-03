@@ -1,6 +1,6 @@
 (function($) {
 	"use strict";
-	$.fn.BKframe = function(options) {
+	$.fn.BKframe = function(options) {//$.fn 是 jQuery 对象的原型对象，往这个对象上添加方法，可以让所有的 jQuery 对象实例都能访问到这个方法。BKframe 是插件的名字，用户将通过这个名称来调用你定义的功能。
 		var frame = this;
 		var defaults = {
 			hrederheight: 50, //顶部高度
@@ -25,7 +25,7 @@
 			menuopt: '', //栏目显示选择模式
 			rightclick: false, //是否启用右键功能
 			closebtn: '.close_btn', //点击隐藏
-			showbtn: '.show_btn', //点击显示	
+			showbtn: '.show_btn', //点击显示
 			slide: '#breadcrumb',
 			boxname: '',//设置你需要弹框模块的名称
 			Promp: '.PrompClose ',//提示盒子
@@ -41,7 +41,7 @@
 			scrollbar:function(e){},//设置滚动模式
 			expand:function(){}  //扩展
 		};
-		var settings = $.extend({}, defaults, options);//将一个空对象做为第一个参数
+		var settings = $.extend({}, defaults, options);//将一个空对象做为第一个参数、$.extend({}, defaults, options) 的意思就是：创建一个新对象（第一个参数的 {}），并将 defaults 和 options 中的属性合并到这个新对象中。
 		return this.each(function() {
 			var thisBox = $(this),//当前对象
 				headerform = thisBox.find(settings.header),
@@ -216,7 +216,7 @@
 			$(window).resize(function() {
 				pattern();
 			});
-			//右键功能模块		
+			//右键功能模块
 			if(settings.rightclick === true) {
 				$(document).on('contextmenu', thisBox, function(e) {
 					e.preventDefault();
@@ -459,7 +459,7 @@
 					var num=0;
 					var $tabCloseAll = $("#tab-column .tab-navigation>li");
 					if($tabCloseAll.not(".name").length) {
-						$($tabCloseAll).not(".home").remove(); //关闭除首页以外的全部栏目			
+						$($tabCloseAll).not(".home").remove(); //关闭除首页以外的全部栏目
 						$("#tab-column").find('.tab-navigation>li').addClass("active");
 						messageform.find(settings.iframe).not(".index_iframe").remove(); //关闭除首页以外的全部栏目
 						$(".index_iframe").css("display", "block");
@@ -472,7 +472,7 @@
 				},
 				tabCloseOther: function() {
 					var num=0;
-					$("#tab-column").find('.tab-navigation>li').not(".active,.home").remove(); //关闭打开栏目以外的栏目（除首页）	  
+					$("#tab-column").find('.tab-navigation>li').not(".active,.home").remove(); //关闭打开栏目以外的栏目（除首页）
 					messageform.find(settings.iframe).not(".selected,.index_iframe").remove();
 					messageform.find(settings.iframe).not(".index_iframe").css("display", "block");
 					$.learuntab.sessionStorage();
