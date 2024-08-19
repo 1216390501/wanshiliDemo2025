@@ -1,0 +1,196 @@
+package com.chenmasoft.kingdeetofeishu.service;
+
+import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
+import com.alibaba.fastjson.JSONObject;
+import com.chenmasoft.kingdeetofeishu.apiRequst.KingdeeApi;
+import com.chenmasoft.kingdeetofeishu.dao.entity.OperEntity.OperDetail;
+import com.chenmasoft.kingdeetofeishu.dao.entity.OperEntity.OperIdList;
+import com.chenmasoft.kingdeetofeishu.dao.entity.OperEntity.Parameter;
+import com.chenmasoft.kingdeetofeishu.dao.entity.SetOperStatusDate;
+import com.chenmasoft.kingdeetofeishu.dao.entity.Vue3ResponseData;
+import com.chenmasoft.kingdeetofeishu.pojo.formPojo.ExecuteBillQuery;
+import com.chenmasoft.kingdeetofeishu.pojo.formPojo.Form;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+
+@Service
+@Slf4j
+public class Vue3SelectForm {
+
+        @Autowired
+        private KingdeeApi kingdeeApi;
+        @Autowired
+        private KingdeeFormSaveSoso kingdeeFormSaveSoso;
+
+        public JSONArray selectDate(String code) {
+            ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
+            executeBillQuery.setFormId("BD_MATERIAL");
+            executeBillQuery.setFieldKeys("FMATERIALID");//
+            executeBillQuery.setFilterString("");
+            executeBillQuery.setOrderString("");
+            executeBillQuery.setTopRowCount(0);
+            executeBillQuery.setStartRow(0);
+            executeBillQuery.setLimit(0);
+            Form form = new Form();
+            form.setFormid("BD_MATERIAL");
+            form.setData(executeBillQuery);
+            String barCodeJson = kingdeeApi.kingdeeExecuteBillQuery(form);
+            JSONArray jaData = JSON.parseArray(barCodeJson);
+            log.info("Vue3日志" + jaData.toString());
+            return jaData;
+        }
+
+
+        public JSONObject selectEquit() {
+            ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
+            executeBillQuery.setFormId("PLM_ENG_EQUIPMENT");
+            executeBillQuery.setFieldKeys("FName,FNumber");//
+            executeBillQuery.setFilterString("");
+            executeBillQuery.setOrderString("");
+            executeBillQuery.setTopRowCount(0);
+            executeBillQuery.setStartRow(0);
+            executeBillQuery.setLimit(0);
+            Form form = new Form();
+            form.setFormid("PLM_ENG_EQUIPMENT");
+            form.setData(executeBillQuery);
+            JSONObject jsonNode = new JSONObject();
+            try {
+                String barCodeJson = kingdeeApi.kingdeeExecuteBillQuery(form);
+
+                JSONArray jaData = JSON.parseArray(barCodeJson);
+                log.info("Vue3日志设备查询数据" + jaData.toString());
+
+                if(jaData.size()<=0){
+                    jsonNode.put("code", 404);
+                    jsonNode.put("data", null);
+                    jsonNode.put("message", "未找到数据");
+                    return jsonNode;
+                }
+                jsonNode.put("code", 0);
+                jsonNode.put("data", jaData);
+                jsonNode.put("message", "成功");
+            }catch (Exception e){
+                jsonNode.put("code", 404);
+                jsonNode.put("data", null);
+                jsonNode.put("message", e.getStackTrace().toString());
+            }
+
+            return jsonNode;
+        }
+    public JSONArray selectWorkshop() {
+        ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
+        executeBillQuery.setFormId("PLM_ENG_EQUIPMENT");
+        executeBillQuery.setFieldKeys("FName,FNumber");//
+        executeBillQuery.setFilterString("");
+        executeBillQuery.setOrderString("");
+        executeBillQuery.setTopRowCount(0);
+        executeBillQuery.setStartRow(0);
+        executeBillQuery.setLimit(0);
+        Form form = new Form();
+        form.setFormid("PLM_ENG_EQUIPMENT");
+        form.setData(executeBillQuery);
+        String barCodeJson = kingdeeApi.kingdeeExecuteBillQuery(form);
+        JSONArray jaData = JSON.parseArray(barCodeJson);
+        log.info("Vue3日志设备查询数据" + jaData.toString());
+        return jaData;
+    }
+    public JSONObject selectEntry(String equit,String ddlx,String sccj,String pcgx) {
+        // 创建一个内部的data对象
+        JSONObject data = new JSONObject();
+        data.put("equit", equit);
+        data.put("ddlx", ddlx);
+        data.put("sccj", sccj);
+        data.put("pcgx", pcgx);
+
+        // 创建一个外部的JSON对象，并将data对象放入
+        JSONObject result = new JSONObject();
+        result.put("data", data);
+        JSONObject jsonNode = new JSONObject();
+        try {
+            String resultData = kingdeeApi.kingdeeDiyAPI(result);
+
+            JSONObject jsonObject = JSON.parseObject(resultData);
+            int code = jsonObject.getInteger("code");
+            if (code!=0){
+                jsonNode.put("code", 404);
+                jsonNode.put("data", null);
+                jsonNode.put("message", "数据报错，请检查日志");
+                return jsonNode;
+            }
+            JSONArray date = jsonObject.getJSONArray("Date");
+            if(date.size()<=0){
+                jsonNode.put("code", 404);
+                jsonNode.put("data", null);
+                jsonNode.put("message", "未找到数据");
+                return jsonNode;
+            }
+            jsonNode.put("code", 0);
+            jsonNode.put("data", jsonObject.getJSONArray("Date"));
+            jsonNode.put("message", "成功");
+        }catch (Exception e){
+            jsonNode.put("code", 404);
+            jsonNode.put("data", null);
+            jsonNode.put("message", e.toString());
+        }
+
+
+        return jsonNode;
+    }
+    public JSONArray selectEntry3(String equit) {
+        ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
+        executeBillQuery.setFormId("SFC_OperationPlanning");
+        executeBillQuery.setFieldKeys("FBillNo,FMONumber,FEquipmentId.FNUMBER,FOperNumber,F_SUWI__KHJC,F_SUWI_BM.Fname,F_XSY3.Fname,FProductId.FNumber,FProductName,F_SUWI__YXMF ,F_SUWI__HH1,F_SUWI__HXMS1");//
+        executeBillQuery.setFilterString("FEquipmentId.FNUMBER='"+equit+"' and F_isProduction=1");//设备和是否排产
+        executeBillQuery.setOrderString("FOperPlanStartTime ASC");
+        executeBillQuery.setTopRowCount(0);
+        executeBillQuery.setStartRow(0);
+        executeBillQuery.setLimit(0);
+        Form form = new Form();
+        form.setFormid("SFC_OperationPlanning");
+        form.setData(executeBillQuery);
+        String barCodeJson = kingdeeApi.kingdeeExecuteBillQuery(form);
+        JSONArray jaData = JSON.parseArray(barCodeJson);
+        log.info("Vue3日志分录数据" + jaData.toString());
+        return jaData;
+    }
+    public Vue3ResponseData<String> SetOperStatusData(SetOperStatusDate operStatusDate) {
+        String operationNumber = operStatusDate.getOperationNumber();
+        String operPkId = operStatusDate.getOperPkId();
+        String operDetailId = operStatusDate.getOperDetailId();
+        log.info("金蝶参数——————设置工序状态接口" + operationNumber+"----"+operPkId+"----"+operDetailId);
+// 创建对象
+        OperDetail operDetail = new OperDetail(operPkId, operDetailId);
+        ArrayList<OperDetail> operDetails = new ArrayList<>();
+        operDetails.add(operDetail);
+        Parameter parameter = new Parameter(operationNumber, operDetails);
+        Vue3ResponseData<String> stringVue3ResponseData = new Vue3ResponseData<>();
+
+        try{
+        String SetOperStatusResult = kingdeeApi.SetOperStatus(parameter);
+        JSONObject jsonObject = JSON.parseObject(SetOperStatusResult);
+
+        if (jsonObject.getString("IsSuccess").equals("true")) {
+            stringVue3ResponseData.setCode(0);
+            stringVue3ResponseData.setData("true");
+            stringVue3ResponseData.setMessage(jsonObject.getString("Message"));
+
+        } else {
+            stringVue3ResponseData.setCode(404);
+            stringVue3ResponseData.setData("false");
+            stringVue3ResponseData.setMessage(jsonObject.getString("Message"));
+        }
+        // 使用 FastJSON 将对象转换为 JSONObject
+//        JSONObject vue3Result = (JSONObject) JSON.toJSON(stringVue3ResponseData);
+
+        }catch (Exception e){
+            stringVue3ResponseData.setCode(404);
+            stringVue3ResponseData.setData("false");
+            stringVue3ResponseData.setMessage(e.toString());
+        }
+        return stringVue3ResponseData;
+    }
+}

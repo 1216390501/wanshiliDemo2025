@@ -14,6 +14,7 @@ com\chenmasoft\kingdeetofeishu\pojo\formPojo\resultKingdeeMsg\ResultAccountMsg.c
 com\chenmasoft\kingdeetofeishu\service\CreatForm$9.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\BarCodeModel.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$68.class
+com\chenmasoft\kingdeetofeishu\dao\controller\Vue3Controller.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\PayableFincEntity.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$39.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$2.class
@@ -48,6 +49,7 @@ com\chenmasoft\kingdeetofeishu\service\CreatForm$66.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$36.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\resultKingdeeMsg\SuccessEntitysAccountMsg.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm.class
+com\chenmasoft\kingdeetofeishu\service\Vue3SelectForm.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\ExpRModel.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$59.class
 com\chenmasoft\kingdeetofeishu\dao\service\EventService.class
@@ -75,10 +77,13 @@ com\chenmasoft\kingdeetofeishu\pojo\formPojo\FPaySubEntityEntity.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\FOtherPayAbleEntity.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$17.class
 com\chenmasoft\kingdeetofeishu\dao\entity\CheckList.class
+com\chenmasoft\kingdeetofeishu\dao\entity\SetOperStatusDate.class
 com\chenmasoft\kingdeetofeishu\dao\entity\Logmsgform.class
+com\chenmasoft\kingdeetofeishu\Configurer\WebConfigurer.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\Audit.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$44.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$64.class
+com\chenmasoft\kingdeetofeishu\dao\entity\OperEntity\OperIdList.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$24.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\PayableModel.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$32.class
@@ -87,9 +92,11 @@ com\chenmasoft\kingdeetofeishu\service\CreatForm$52.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\ReferDetail.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\CheckListModel2.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$45.class
+com\chenmasoft\kingdeetofeishu\dao\entity\Vue3ResponseData.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$58.class
 com\chenmasoft\kingdeetofeishu\service\KingdeeFormSaveSoso$1.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$51.class
+com\chenmasoft\kingdeetofeishu\dao\entity\OperEntity\OperDetail.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$29.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\ExpREntity.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$11.class
@@ -102,6 +109,7 @@ com\chenmasoft\kingdeetofeishu\dao\entity\CheckListArray.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\Submit.class
 com\chenmasoft\kingdeetofeishu\dao\entity\BarCodeForm.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$57.class
+com\chenmasoft\kingdeetofeishu\dao\entity\UserDate.class
 com\chenmasoft\kingdeetofeishu\dao\entity\CheckEntryCD2.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$10.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$30.class
@@ -117,6 +125,7 @@ com\chenmasoft\kingdeetofeishu\pojo\formPojo\DefectDetail.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$56.class
 com\chenmasoft\kingdeetofeishu\pojo\formPojo\Push.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$26.class
+com\chenmasoft\kingdeetofeishu\dao\entity\OperEntity\Parameter.class
 com\chenmasoft\kingdeetofeishu\service\SelectForm2.class
 com\chenmasoft\kingdeetofeishu\service\CreatForm$1.class
 com\chenmasoft\kingdeetofeishu\service\SaveFrom.class

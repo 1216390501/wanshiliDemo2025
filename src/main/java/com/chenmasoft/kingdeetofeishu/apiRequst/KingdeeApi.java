@@ -4,6 +4,7 @@ import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
 import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
+import com.chenmasoft.kingdeetofeishu.dao.entity.OperEntity.Parameter;
 import com.chenmasoft.kingdeetofeishu.pojo.formPojo.Form;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
 @Slf4j
 @Component
 public class KingdeeApi {
@@ -80,7 +84,7 @@ public class KingdeeApi {
     }
 
 
-    public String loginResult(String username2,String password2){
+    public  HashMap<String, String> loginResult(String username2,String password2){
         HashMap<String, Object> loginMsg = new HashMap<>();
         loginMsg.put("acctId", acctId);
         loginMsg.put("username", username2);
@@ -88,47 +92,45 @@ public class KingdeeApi {
         loginMsg.put("lcid", lcid);
 
         String loginStr=JSON.toJSONString(loginMsg);
-
+        HashMap<String, String> mp = new HashMap<>();
         HttpResponse result2=null;
         try{
             result2 = HttpRequest.post(serverurl + "Kingdee.BOS.WebApi.ServicesStub.AuthService.ValidateUser.common.kdsvc")
                     .body(loginStr).execute();}
         catch (Exception e) {
             log.info("金蝶登录接口出现异常："+e.toString()+e.getMessage());
-            return "登录异常";
+            mp.put("error", "金蝶登录接口出现异常");
+            return mp;
         }
 
         JSONObject jsonObject= JSON.parseObject(result2.body());
 
         if (jsonObject.getLong("LoginResultType")==1){
-            log.info("初始登录成功");
+            Map<String, List<String>> headers = result2.headers();
+            List<String> strings = headers.get("Set-Cookie");
+            String KDSVCSessionId = strings.get(1);
+            JSONObject context = (JSONObject)jsonObject.get("Context");
+            String userName = context.get("UserName").toString();
+//            HashMap<String, String> mp = new HashMap<>();
+            mp.put("error", "0");
+            mp.put("userName", userName);
+            mp.put("KDSVCSessionId", KDSVCSessionId);
 //            saveUserInfo("name",username2);
 //            saveUserInfo("password",password2);
-            return "登录成功";
+            return mp;
         }else{
-            log.error("初始登录失败");
-            return "登录错误";
+            mp.put("error", "登录密码错误");
+            return mp;
         }
     }
-//    public void saveUserInfo(String key, String value) {
-//        redisTemplate.opsForValue().set(key, value);
-//    }
-//    public String getPasswordByName(String key) {
-//        Object password = redisTemplate.opsForValue().get(key);
-//        if (password != null) {
-//            return password.toString();
-//        } else {
-//            // 如果密码为空，则进行相应处理
-//            return "密码为空";
-//        }
-//    }
+
     //金蝶保存接口
     public JSONObject kingdeeSave(Form form){
         login();
 
 
         String formStr=JSON.toJSONString(form);
-
+        log.info("保存接口json："+formStr);
         HttpResponse formSave = HttpRequest.post(serverurl+"Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.Save.common.kdsvc")
                 .cookie(Cookie.getCookStr()).body(formStr).execute();
 
@@ -252,14 +254,31 @@ public class KingdeeApi {
     }
     //Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.Allocate.common.kdsvc
       //分配接口
-    public String kingdeeAllocate(Form form){
+    public String kingdeeDiyAPI(JSONObject form){
         login();
         log.info("金蝶分配接口开始工作。。。。。。。。");
+
         String formStr=JSON.toJSONString(form);
-        HttpResponse form1Save = HttpRequest.post(serverurl+"Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.Allocate.common.kdsvc")
+        HttpResponse form1Save = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.ExecuteService,GetSchedulDate.WebApi.common.kdsvc")
                 .cookie(Cookie.getCookStr()).body(formStr).execute();
 
-        log.info("金蝶分配接口接口的响应json: "+form1Save.body());
+//        log.info("金蝶自定义接口的响应json: "+form1Save.body());
+        return form1Save.body();
+
+
+    }
+    public String SetOperStatus(Parameter parameter){
+        login();
+        log.info("金蝶分配接口开始工作。。。。。。。。");
+        // 创建一个包含 "parameter" 键的 JSON 对象
+        JSONObject outerJson = new JSONObject();
+        outerJson.put("parameter", parameter);
+        String formStr=JSON.toJSONString(outerJson);
+        log.info("金蝶自定义接口的请求json——————设置工序状态接口: "+formStr);
+        HttpResponse form1Save = HttpRequest.post(serverurl+"Kingdee.K3.MFG.WebApi.ServicesStub.OptPlanOptPlanDetailApiService.SetOperStatusById,Kingdee.K3.MFG.WebApi.ServicesStub.common.kdsvc")
+                .cookie(Cookie.getCookStr()).body(formStr).execute();
+
+        log.info("金蝶自定义接口的响应json: "+form1Save.body());
         return form1Save.body();
 
 

@@ -185,11 +185,11 @@ public class CheckController extends ApiController {
         return jaData;
     }
 
-    @GetMapping("loginkingdee")
-    public String loginkingdee(@RequestParam String username, @RequestParam String password) {
-        String jaData = kingdeeApi.loginResult(username, password);
-        return jaData;
-    }
+//    @GetMapping("loginkingdee")
+//    public String loginkingdee(@RequestParam String username, @RequestParam String password) {
+////        String jaData = kingdeeApi.loginResult(username, password);
+//        return jaData;
+//    }
     @GetMapping("checkInfoCheckList")
     public JSONArray checkInfoCheckList(@RequestParam String checknumber) {
         JSONArray jaData = selectForm2.search(checknumber);

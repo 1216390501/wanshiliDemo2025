@@ -25,12 +25,12 @@ public class KingdeeFormSaveSoso {
 
 
     public JSONObject checkListSSA(Form form){
-        StringBuffer stringBuffer = new StringBuffer();
-        long startTime2 = System.currentTimeMillis();
+//        StringBuffer stringBuffer = new StringBuffer();
+//        long startTime2 = System.currentTimeMillis();
         JSONObject resultSaveJson = kingdeeApi.kingdeeSave(form);
-        long endTime2 = System.currentTimeMillis();
-        long elapsedTime2 = endTime2 - startTime2;
-        log.info("createForm.checkList3()保存检验单接口耗时2："+elapsedTime2+"毫秒");
+//        long endTime2 = System.currentTimeMillis();
+//        long elapsedTime2 = endTime2 - startTime2;
+//        log.info("createForm.checkList3()保存检验单接口耗时2："+elapsedTime2+"毫秒");
 
         JSONObject jsonObject = resultSaveJson.getJSONObject("Result").getJSONObject("ResponseStatus");
         if (jsonObject.getBoolean("IsSuccess")) {

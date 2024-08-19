@@ -81,6 +81,9 @@ function calculateSum() {
     }
     $("#total").text(allMeter);
 
+    // 初始时计算总行数并显示
+    $('#totalRow').text($('#table-body tr').length);
+
 }
 
 var previousValue1="";
@@ -375,7 +378,7 @@ function selectBarCode(){//获取条形码信息
                         // 如果 hbxd 等于 0，不执行后续的代码
                         xzjy.click();
                         alert("末道序未完工无检验数据！");
-
+                        calculateSum();
                         return;
                     }
 
@@ -394,6 +397,7 @@ function selectBarCode(){//获取条形码信息
                                 console.log("data2:"+data2[0]);
                                 showData2(data2);
 
+                                calculateSum();
                             } else {
                                 flag=true;
                                 xzjy.click();
@@ -455,6 +459,8 @@ function selectBarCode(){//获取条形码信息
                                 /*这个方法里是ajax发送请求成功之后执行的代码*/
                                 console.log("data2:"+data2[0]);
                                 showData2(data2);
+
+                                calculateSum();
                             }else {
                                 if(flag){
                                     alert("未查到对应的工序汇报！");
@@ -1226,6 +1232,7 @@ function createRows(seq, barCode) {//新增卷
     });
     newRow.addEventListener("mouseleave", function () {
         this.style.backgroundColor = 'initial'; // 恢复默认颜色
+        calculateSum();
     });
 
     // 创建新单元格并设置内容
@@ -1509,6 +1516,7 @@ function createRows(seq, barCode) {//新增卷
     // makeEditable('editable-table', {
     //     editableColumns: [1, 4] // 米数和问题列可编辑
     // });
+    calculateSum();
 }
 //初始化字段默认锁定
 $(function() {
@@ -1525,7 +1533,7 @@ var killisClick = true;
 //结束卷
 killRow.addEventListener("click", function() {
 
-    //calculateSum();
+    calculateSum();
     if(killisClick) {
         //定时器
         killisClick = false;
@@ -1853,24 +1861,6 @@ addRow.addEventListener("click", function() {
 });
 //删除选中行
 deleteRow.addEventListener("click", function() {
-    // var rows = document.querySelectorAll("tbody tr");
-    //
-    // rows.forEach(function(row) {
-    //     row.addEventListener("click", function() {
-    //         // 移除其他行的焦点样式
-    //         rows.forEach(function(r) {
-    //             r.classList.remove("focused-row");
-    //         });
-    //
-    //         // 添加焦点样式到当前行
-    //         row.classList.add("focused-row");
-    //     });
-    // });
-    // var focusedRow = document.querySelector(".focused-row");
-    // if (focusedRow) {
-    //     focusedRow.remove(); // 从DOM中删除焦点行
-    // }
-    //
 
     var dataBody = document.getElementById("table-body");
     // var rowCount = dataBody.rows.length;
@@ -2477,7 +2467,7 @@ function openHistoryPopup() {
 
                             popup.close();
 
-                            // calculateSum2();
+                        calculateSum();
 
                             // var tableRows = document.querySelectorAll("#table-body tr");
                             // console.log("tableRows:"+tableRows.length)
@@ -2502,7 +2492,7 @@ function openHistoryPopup() {
                         // else
                         // {
                             fillCurrentTable(eveData);
-                            // calculateSum2()
+                        calculateSum();
                             popup.close();
 
                         // }
@@ -2523,7 +2513,7 @@ function openHistoryPopup() {
                         // else
                         // {
                             fillCurrentTable(eveData);
-                            // calculateSum2();
+                             calculateSum();
                             popup.close();
 
 
@@ -2543,7 +2533,7 @@ function openHistoryPopup() {
                             $("#killRow").prop("disabled", false);
                         };
                             fillCurrentTable(eveData);
-
+                            calculateSum();
                             popup.close();
 
                         // }
@@ -2563,7 +2553,7 @@ function openHistoryPopup() {
                             $("#killRow").prop("disabled", false);
                         };
                             fillCurrentTable(eveData);
-
+                            calculateSum();
                             popup.close();
 
                         // }
@@ -2589,6 +2579,7 @@ function openHistoryPopup() {
                         // else
                         // {
                         fillCurrentTable(eveData);
+                        calculateSum();
                         popup.close();
 
                         // }
@@ -2610,6 +2601,7 @@ function openHistoryPopup() {
                         // else
                         // {
                         fillCurrentTable(eveData);
+                        calculateSum();
                         popup.close();
 
                         // }
@@ -2631,6 +2623,7 @@ function openHistoryPopup() {
                         // else
                         // {
                         fillCurrentTable(eveData);
+                        calculateSum();
                         popup.close();
 
                         // }
@@ -2652,6 +2645,7 @@ function openHistoryPopup() {
                         // else
                         // {
                         fillCurrentTable(eveData);
+                        calculateSum();
                         popup.close();
 
                         // }
@@ -2673,6 +2667,7 @@ function openHistoryPopup() {
                         // else
                         // {
                         fillCurrentTable(eveData);
+                        calculateSum();
                         popup.close();
 
                         // }
@@ -2694,6 +2689,7 @@ function openHistoryPopup() {
                             // else
                             // {
                             fillCurrentTable(eveData);
+                            calculateSum();
                             popup.close();
 
                             // }
@@ -2715,6 +2711,7 @@ function openHistoryPopup() {
                             // else
                             // {
                             fillCurrentTable(eveData);
+                            calculateSum();
                             popup.close();
 
                             // }
@@ -2736,6 +2733,7 @@ function openHistoryPopup() {
                             // else
                             // {
                             fillCurrentTable(eveData);
+                            calculateSum();
                             popup.close();
 
                             // }
@@ -2821,7 +2819,7 @@ function openHistoryPopup() {
                     tableBody.appendChild(historyEntry);
                 }
                 });
-
+                calculateSum();
             } else {
                 popup.alert("成品检验单不存在！");
             }
@@ -2870,7 +2868,7 @@ function openHistoryPopup() {
     sectionDiv.appendChild(pageDiv);
     popupDocument.body.appendChild(sectionDiv);
 
-
+    calculateSum();
 }
 
 // var ceshi=document.getElementById("ceshi")
@@ -3293,10 +3291,11 @@ function fillCurrentTable(details) {
 
 
                 });
-
+                calculateSum();
                 code = data[0][2].substring(0,data[0][2].lastIndexOf("-"));
             } else {
                 alert("成坯检验单不存在！");
+                calculateSum();
             }
         },
         error: function (msg) {
@@ -4266,6 +4265,7 @@ function openRecordCD() {
             }
 
     }
+    calculateSum()
 }
 
 let numberInput = document.getElementById('actualValue');
