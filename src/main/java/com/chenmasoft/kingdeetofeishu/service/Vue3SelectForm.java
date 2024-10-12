@@ -81,6 +81,81 @@ public class Vue3SelectForm {
 
             return jsonNode;
         }
+
+    public JSONObject selectOper() {
+        ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
+        executeBillQuery.setFormId("BD_OPERATOR");
+        executeBillQuery.setFieldKeys("FStaffId.Fname,FStaffId.FNumber");//
+        executeBillQuery.setFilterString("FOperatorType ='CZG'");
+        executeBillQuery.setOrderString("");
+        executeBillQuery.setTopRowCount(0);
+        executeBillQuery.setStartRow(0);
+        executeBillQuery.setLimit(0);
+        Form form = new Form();
+        form.setFormid("BD_OPERATOR");
+        form.setData(executeBillQuery);
+        JSONObject jsonNode = new JSONObject();
+        try {
+            String barCodeJson = kingdeeApi.kingdeeExecuteBillQuery(form);
+
+            JSONArray jaData = JSON.parseArray(barCodeJson);
+            log.info("Vue3日志设备查询数据" + jaData.toString());
+
+            if(jaData.size()<=0){
+                jsonNode.put("code", 404);
+                jsonNode.put("data", null);
+                jsonNode.put("message", "未找到数据");
+                return jsonNode;
+            }
+            jsonNode.put("code", 0);
+            jsonNode.put("data", jaData);
+            jsonNode.put("message", "成功");
+        }catch (Exception e){
+            jsonNode.put("code", 404);
+            jsonNode.put("data", null);
+            jsonNode.put("message", e.getStackTrace().toString());
+        }
+
+        return jsonNode;
+    }
+
+
+    /*辅助资料查询*/
+    public JSONObject selectSjtype() {
+        ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
+        executeBillQuery.setFormId("BOS_ASSISTANTDATA_DETAIL");
+        executeBillQuery.setFieldKeys("FNumber,FDataValue");//
+        executeBillQuery.setFilterString("FID='64b77b1367c858'");
+        executeBillQuery.setOrderString("");
+        executeBillQuery.setTopRowCount(0);
+        executeBillQuery.setStartRow(0);
+        executeBillQuery.setLimit(0);
+        Form form = new Form();
+        form.setFormid("BOS_ASSISTANTDATA_DETAIL");
+        form.setData(executeBillQuery);
+        JSONObject jsonNode = new JSONObject();
+        try {
+            String barCodeJson = kingdeeApi.kingdeeExecuteBillQuery(form);
+
+            JSONArray jaData = JSON.parseArray(barCodeJson);
+
+            if(jaData.size()<=0){
+                jsonNode.put("code", 404);
+                jsonNode.put("data", null);
+                jsonNode.put("message", "未找到数据");
+                return jsonNode;
+            }
+            jsonNode.put("code", 0);
+            jsonNode.put("data", jaData);
+            jsonNode.put("message", "成功");
+        }catch (Exception e){
+            jsonNode.put("code", 404);
+            jsonNode.put("data", null);
+            jsonNode.put("message", e.getStackTrace().toString());
+        }
+
+        return jsonNode;
+    }
     public JSONArray selectWorkshop() {
         ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
         executeBillQuery.setFormId("PLM_ENG_EQUIPMENT");
@@ -140,6 +215,49 @@ public class Vue3SelectForm {
 
         return jsonNode;
     }
+
+    public JSONObject selectEntry2(String equit,String ddlx,String sccj,String pcgx) {
+        // 创建一个内部的data对象
+        JSONObject data = new JSONObject();
+        data.put("equit", equit);
+        data.put("ddlx", ddlx);
+        data.put("sccj", sccj);
+        data.put("pcgx", pcgx);
+
+        // 创建一个外部的JSON对象，并将data对象放入
+        JSONObject result = new JSONObject();
+        result.put("data", data);
+        JSONObject jsonNode = new JSONObject();
+        try {
+            String resultData = kingdeeApi.kingdeeDiyAPI2(result);
+
+            JSONObject jsonObject = JSON.parseObject(resultData);
+            int code = jsonObject.getInteger("code");
+            if (code!=0){
+                jsonNode.put("code", 404);
+                jsonNode.put("data", null);
+                jsonNode.put("message", "数据报错，请检查日志");
+                return jsonNode;
+            }
+            JSONArray date = jsonObject.getJSONArray("Date");
+            if(date.size()<=0){
+                jsonNode.put("code", 404);
+                jsonNode.put("data", null);
+                jsonNode.put("message", "未找到数据");
+                return jsonNode;
+            }
+            jsonNode.put("code", 0);
+            jsonNode.put("data", jsonObject.getJSONArray("Date"));
+            jsonNode.put("message", "成功");
+        }catch (Exception e){
+            jsonNode.put("code", 404);
+            jsonNode.put("data", null);
+            jsonNode.put("message", e.toString());
+        }
+
+
+        return jsonNode;
+    }
     public JSONArray selectEntry3(String equit) {
         ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
         executeBillQuery.setFormId("SFC_OperationPlanning");
@@ -157,6 +275,7 @@ public class Vue3SelectForm {
         log.info("Vue3日志分录数据" + jaData.toString());
         return jaData;
     }
+
     public Vue3ResponseData<String> SetOperStatusData(SetOperStatusDate operStatusDate) {
         String operationNumber = operStatusDate.getOperationNumber();
         String operPkId = operStatusDate.getOperPkId();
@@ -190,6 +309,81 @@ public class Vue3SelectForm {
             stringVue3ResponseData.setCode(404);
             stringVue3ResponseData.setData("false");
             stringVue3ResponseData.setMessage(e.toString());
+        }
+        return stringVue3ResponseData;
+    }
+    public Vue3ResponseData<String> SetIsneedfinish(String entryid,String userName,Boolean isneed) {
+        Vue3ResponseData<String> stringVue3ResponseData = new Vue3ResponseData<>();
+        ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
+        executeBillQuery.setFormId("SUWI_YSCSCZ");
+        executeBillQuery.setFieldKeys("F_value");//
+        executeBillQuery.setFilterString("FNumber ='HDUSER'");
+        executeBillQuery.setOrderString("");
+        executeBillQuery.setTopRowCount(0);
+        executeBillQuery.setStartRow(0);
+        executeBillQuery.setLimit(0);
+        Form form = new Form();
+        form.setFormid("SUWI_YSCSCZ");
+        form.setData(executeBillQuery);
+        try{
+            String barCodeJson = kingdeeApi.kingdeeExecuteBillQuery(form);
+            JSONArray jaData = JSON.parseArray(barCodeJson);
+            if(jaData.size()>0){
+                String userStr = jaData.getString(0);
+
+                boolean contains = userStr.contains(userName);//有权限
+                log.info("用户权限userStr："+userStr+"---"+contains);
+                if (!contains) {
+                    stringVue3ResponseData.setCode(480);
+                    stringVue3ResponseData.setData("false");
+                    stringVue3ResponseData.setMessage("用户无权限");
+                    return stringVue3ResponseData;
+                }
+
+            }else{
+                stringVue3ResponseData.setCode(481);
+                stringVue3ResponseData.setData("false");
+                stringVue3ResponseData.setMessage("用户无权限");
+                return stringVue3ResponseData;
+            }
+            String IsneedfinishJson = kingdeeApi.SetIsneedfinish(entryid,isneed);
+            JSONObject jsonObject = JSON.parseObject(IsneedfinishJson);
+
+            if (jsonObject.getLong("code")==0){
+                stringVue3ResponseData.setCode(0);
+                stringVue3ResponseData.setData(jsonObject.getString("data"));
+                stringVue3ResponseData.setMessage(jsonObject.getString("message"));
+
+            } else {
+                stringVue3ResponseData.setCode(404);
+                stringVue3ResponseData.setData("false");
+                stringVue3ResponseData.setMessage(jsonObject.getString("message"));
+            }
+            // 使用 FastJSON 将对象转换为 JSONObject
+    //        JSONObject vue3Result = (JSONObject) JSON.toJSON(stringVue3ResponseData);
+
+    }catch (Exception e){
+        stringVue3ResponseData.setCode(404);
+        stringVue3ResponseData.setData("false");
+        stringVue3ResponseData.setMessage(e.toString());
+    }
+        return stringVue3ResponseData;
+    }
+
+    //前道数据
+    public Vue3ResponseData<String> EndqdData(String FDetailID) {
+        String endqdDataResult = kingdeeApi.SetHDfinish(FDetailID);
+        JSONObject jsonObject = JSON.parseObject(endqdDataResult);
+        Vue3ResponseData<String> stringVue3ResponseData = new Vue3ResponseData<>();
+        if (jsonObject.getLong("code")==0){
+            stringVue3ResponseData.setCode(0);
+            stringVue3ResponseData.setData(jsonObject.getString("data"));
+            stringVue3ResponseData.setMessage(jsonObject.getString("message"));
+
+        } else {
+            stringVue3ResponseData.setCode(404);
+            stringVue3ResponseData.setData("false");
+            stringVue3ResponseData.setMessage(jsonObject.getString("message"));
         }
         return stringVue3ResponseData;
     }

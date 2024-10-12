@@ -10,6 +10,7 @@ C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofe
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\resultKingdeeMsg\KingdeeResultJson.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\dao\service\EventService.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\BarCodeModel.java
+C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\QdModel.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\dao\entity\OperEntity\Parameter.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\resultKingdeeMsg\ResultAccountMsg.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\service\SaveTokingdee.java
@@ -23,6 +24,7 @@ C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofe
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\dao\entity\OperEntity\OperIdList.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\CustomParamsEntity.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\DefectDetail.java
+C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\HdModel.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\PayableFincEntity.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\DataEntity.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\FOtherPayAbleEntity.java
@@ -59,7 +61,9 @@ C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofe
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\PayBillModel.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\CheckListEntity2.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\dao\entity\SetOperStatusDate.java
+C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\service\Vue3SaveForm.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\CheckListEntity.java
+C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\dao\entity\ApiResponse.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\service\SelectForm.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\dao\service\UserDepartmentService.java
 C:\Users\12163\Desktop\zsj\Wanshilidemo\src\main\java\com\chenmasoft\kingdeetofeishu\pojo\formPojo\ExecuteBillQuery.java

@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Value;
 
 import org.springframework.stereotype.Component;
 
+import java.net.HttpCookie;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -37,6 +38,7 @@ public class KingdeeApi {
 //登录 ，十分钟登陆一次
     public String login() {
         Date dNow = new Date( );
+
 
         if (Cookie.getCookStr()==null||Cookie.getNowDate()==null|| dNow.getTime()-  Cookie.getNowDate().getTime()>1000000)
         {
@@ -68,14 +70,17 @@ public class KingdeeApi {
         }
 
 
-        log.info("金蝶登录接口返回得cookie"+result2.getCookies().toString());
+        log.info("金蝶登录接口返回得cookie全"+result2.getCookies().toString());
 
         JSONObject jsonObject= JSON.parseObject(result2.body());
 
         if (jsonObject.getLong("LoginResultType")==1){
             log.info("登录成功");
-            String cookieStr = result2.getCookies().get(0).toString() + ";" + result2.getCookies().get(1).toString();
+//            String cookieStr = result2.getCookies().get(0).toString() + ";" + result2.getCookies().get(1).toString();
+            String cookieStr = result2.getCookies().get(1).toString();
+            Cookie.setCookStr(null);
             Cookie.setCookStr(cookieStr);
+            log.info("金蝶登录接口返回得cookie"+cookieStr);
             Cookie.setNowDate(new Date());
         }else{
             log.error("登录失败");
@@ -264,8 +269,17 @@ public class KingdeeApi {
 
 //        log.info("金蝶自定义接口的响应json: "+form1Save.body());
         return form1Save.body();
+    }
+    public String kingdeeDiyAPI2(JSONObject form){
+        login();
+        log.info("金蝶分配接口开始工作。。。。。。。。");
 
+        String formStr=JSON.toJSONString(form);
+        HttpResponse form1Save = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.GetData,GetSchedulDate.WebApi.common.kdsvc")
+                .cookie(Cookie.getCookStr()).body(formStr).execute();
 
+//        log.info("金蝶自定义接口的响应json: "+form1Save.body());
+        return form1Save.body();
     }
     public String SetOperStatus(Parameter parameter){
         login();
@@ -280,9 +294,35 @@ public class KingdeeApi {
 
         log.info("金蝶自定义接口的响应json: "+form1Save.body());
         return form1Save.body();
+    }
+    public String SetIsneedfinish(String entryId,Boolean isneed){
+        login();
+        JSONObject Json = new JSONObject();
+        Json.put("entryId", entryId);
+        Json.put("isneed", isneed);
+        String formStr=JSON.toJSONString(Json);
 
+        log.info("金蝶自定义接口的请求json——————金蝶反写JSON: "+formStr);
+        HttpResponse formResponse = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.setIsneedfinish,GetSchedulDate.WebApi.common.kdsvc")
+                .cookie(Cookie.getCookStr()).body(formStr).execute();
+        log.info("金蝶反写回传json: "+formResponse.body());
+        return formResponse.body();
 
     }
+    public String SetHDfinish(String entryId){//设置后道完工
+        login();
+        JSONObject Json = new JSONObject();
+        Json.put("entryId", entryId);
+        String formStr=JSON.toJSONString(Json);
+
+        log.info("金蝶自定义接口的请求json——————金蝶反写JSON: "+formStr);
+        HttpResponse formResponse = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.SetHDfinish,GetSchedulDate.WebApi.common.kdsvc")
+                .cookie(Cookie.getCookStr()).body(formStr).execute();
+        log.info("金蝶反写回传json: "+formResponse.body());
+        return formResponse.body();
+
+    }
+
 }
 
 

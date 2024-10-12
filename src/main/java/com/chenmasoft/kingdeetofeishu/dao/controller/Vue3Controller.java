@@ -4,12 +4,10 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.chenmasoft.kingdeetofeishu.apiRequst.KingdeeApi;
-import com.chenmasoft.kingdeetofeishu.dao.entity.CheckList;
-import com.chenmasoft.kingdeetofeishu.dao.entity.SetOperStatusDate;
-import com.chenmasoft.kingdeetofeishu.dao.entity.UserDate;
-import com.chenmasoft.kingdeetofeishu.dao.entity.Vue3ResponseData;
+import com.chenmasoft.kingdeetofeishu.dao.entity.*;
 import com.chenmasoft.kingdeetofeishu.service.SelectForm2;
 import com.chenmasoft.kingdeetofeishu.service.Vue3SelectForm;
+import com.chenmasoft.kingdeetofeishu.service.Vue3SaveForm;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,6 +18,8 @@ import java.util.HashMap;
 public class Vue3Controller {
     @Autowired
     private Vue3SelectForm SelectForm;
+    @Autowired
+    private Vue3SaveForm Vue3SaveForm;
 
     @Autowired
     private KingdeeApi kingdeeApi;
@@ -35,6 +35,15 @@ public class Vue3Controller {
         jsonNode.put("data", "http://dummyimage.com/100x40/dcdfe6/000000.png&text=V3Admin");
         jsonNode.put("message", "获取验证码成功");
         return jsonNode;
+    }
+    @PostMapping("test")
+    public JSONObject getCode2(@RequestBody JSONObject jo) {
+        System.out.println(jo.toJSONString());
+        String challenge = jo.get("challenge").toString();
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("challenge", challenge);
+        String s = jo.toJSONString();
+        return jsonObject;
     }
     @GetMapping("users/info")
     public JSONObject getInfo() {
@@ -79,6 +88,28 @@ public class Vue3Controller {
         JSONObject JSONObject = SelectForm.selectEquit();
         return JSONObject;
     }
+    /*
+    *获取操作工
+    *  */
+    @GetMapping("form/getoper")
+    public JSONObject getoper() {
+        JSONObject JSONObject = SelectForm.selectOper();
+        return JSONObject;
+    }
+    /*获取车间*/
+    @GetMapping("form/workshop")
+    public JSONObject getworkshop() {
+        JSONObject JSONObject = SelectForm.selectEquit();
+        return JSONObject;
+    }
+
+    /*上浆种类*/
+    @GetMapping("form/sjtype")
+    public JSONObject getsjtype() {
+        JSONObject JSONObject = SelectForm.selectSjtype();
+        return JSONObject;
+    }
+
     @GetMapping("form/getentry")
     public JSONObject getentry(@RequestParam(required = false) String equit,
                                @RequestParam String ddlx,
@@ -89,13 +120,51 @@ public class Vue3Controller {
         return jsonNode;
     }
 
+
+    @GetMapping("form/getentry2")
+    public JSONObject getentry2(@RequestParam(required = false) String equit,
+                               @RequestParam String ddlx,
+                               @RequestParam String sccj,
+                               @RequestParam String pcgx
+    ) {//表示该参数是可选
+        JSONObject jsonNode = SelectForm.selectEntry2(equit,ddlx,sccj,pcgx);
+        return jsonNode;
+    }
+
     @PostMapping("Oper/Status")
     public JSONObject Status(@RequestBody SetOperStatusDate SetOperStatusData) {
         Vue3ResponseData stringVue3ResponseData = SelectForm.SetOperStatusData(SetOperStatusData);
         return (JSONObject) JSON.toJSON(stringVue3ResponseData);
     }
 
+    @GetMapping("Oper/setIsneedfinish")
+    public JSONObject Status(@RequestParam String entryid,@RequestParam String userName,@RequestParam Boolean isneed) {
 
+        Vue3ResponseData stringVue3ResponseData = SelectForm.SetIsneedfinish(entryid,userName,isneed);
+        return (JSONObject) JSON.toJSON(stringVue3ResponseData);
+    }
+    //后道
+    @PostMapping("save/hdData")
+    public ApiResponse SaveHD(@RequestBody JSONObject hdParam) {
+
+        ApiResponse apiResponse = Vue3SaveForm.SaveHdServer(hdParam);
+        return apiResponse;
+    }
+    //前道
+    @PostMapping("save/qdData")
+    public ApiResponse SaveQD(@RequestBody JSONObject qdParam) {
+
+        ApiResponse apiResponse = Vue3SaveForm.SaveQdServer(qdParam);
+        return apiResponse;
+    }
+
+    //前道完工
+    @GetMapping("save/endqdData")
+    public Vue3ResponseData EndqdData(@RequestParam String FDetailID) {
+
+        Vue3ResponseData stringVue3ResponseData = SelectForm.EndqdData(FDetailID);
+        return stringVue3ResponseData;
+    }
 
     @PostMapping("form/wl")
     public JSONObject loginUser(@RequestBody JSONObject numberParam) {
