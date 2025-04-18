@@ -78,7 +78,7 @@ public class CreatForm {
         fNumberMap.put("喷印沾色", "QXYY000046_SYS");
         fNumberMap.put("后道沾色", "QXYY000047_SYS");
         fNumberMap.put("油丝", "QXYY000048");
-        fNumberMap.put("白点", "QXYY000049");
+//        fNumberMap.put("白点", "QXYY000049");
         fNumberMap.put("灰伤", "QXYY000050");
         fNumberMap.put("翻丝", "QXYY000051");
         fNumberMap.put("擦喷头", "QXYY000052");

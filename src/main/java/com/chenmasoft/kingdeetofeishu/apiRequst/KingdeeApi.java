@@ -3,6 +3,7 @@ package com.chenmasoft.kingdeetofeishu.apiRequst;
 import cn.hutool.http.HttpRequest;
 import cn.hutool.http.HttpResponse;
 import com.alibaba.fastjson.JSON;
+import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.chenmasoft.kingdeetofeishu.dao.entity.OperEntity.Parameter;
 import com.chenmasoft.kingdeetofeishu.pojo.formPojo.Form;
@@ -258,13 +259,29 @@ public class KingdeeApi {
 
     }
     //Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.Allocate.common.kdsvc
-      //分配接口
+    //分配接口
     public String kingdeeDiyAPI(JSONObject form){
         login();
         log.info("金蝶分配接口开始工作。。。。。。。。");
 
         String formStr=JSON.toJSONString(form);
         HttpResponse form1Save = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.ExecuteService,GetSchedulDate.WebApi.common.kdsvc")
+                .cookie(Cookie.getCookStr()).body(formStr).execute();
+
+//        log.info("金蝶自定义接口的响应json: "+form1Save.body());
+        return form1Save.body();
+
+
+    }
+
+    //Kingdee.BOS.WebApi.ServicesStub.DynamicFormService.Allocate.common.kdsvc
+      //分配接口
+    public String kingdeeDHAPI(JSONObject form){
+        login();
+        log.info("金蝶分配接口开始工作。。。。。。。。");
+
+        String formStr=JSON.toJSONString(form);
+        HttpResponse form1Save = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.GetHDData,GetSchedulDate.WebApi.common.kdsvc")
                 .cookie(Cookie.getCookStr()).body(formStr).execute();
 
 //        log.info("金蝶自定义接口的响应json: "+form1Save.body());
@@ -295,6 +312,26 @@ public class KingdeeApi {
         log.info("金蝶自定义接口的响应json: "+form1Save.body());
         return form1Save.body();
     }
+    public String AutomaticReportAPI(JSONObject ocrDate){
+        login();
+
+        // 创建 JSON object
+        JSONObject jsonObject = new JSONObject();
+
+        // 创建并填充 parameters 数组
+        jsonObject.put("data", ocrDate);
+
+        String formStr=JSON.toJSONString(jsonObject);
+
+        log.info("金蝶自定义接口的请求json——————自动汇报OCR_JSON: "+formStr);
+        log.info("金蝶自定义url: "+serverurl+"GetSchedulDate.WebApi.DemoWebApiService.AutoReport,GetSchedulDate.WebApi.common.kdsvc");
+        HttpResponse formResponse = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.AutoReport,GetSchedulDate.WebApi.common.kdsvc")
+                .cookie(Cookie.getCookStr()).body(formStr).execute();
+        log.info("金蝶自定义接口的请求json——————自动汇报formResponse.body: "+formResponse.body());
+        return formResponse.body();
+
+    }
+
     public String SetIsneedfinish(String entryId,Boolean isneed){
         login();
         JSONObject Json = new JSONObject();
@@ -314,11 +351,22 @@ public class KingdeeApi {
         JSONObject Json = new JSONObject();
         Json.put("entryId", entryId);
         String formStr=JSON.toJSONString(Json);
-
-        log.info("金蝶自定义接口的请求json——————金蝶反写JSON: "+formStr);
         HttpResponse formResponse = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.SetHDfinish,GetSchedulDate.WebApi.common.kdsvc")
                 .cookie(Cookie.getCookStr()).body(formStr).execute();
         log.info("金蝶反写回传json: "+formResponse.body());
+        return formResponse.body();
+
+    }
+    public String updateSjseq(String entryId,String sjseq){//上道修改排序序号
+        login();
+        JSONObject Json = new JSONObject();
+        Json.put("entryId", entryId);
+        Json.put("sjseq", sjseq);
+        String formStr=JSON.toJSONString(Json);
+        log.info("金蝶反写回传formStr: "+formStr);
+
+        HttpResponse formResponse = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.UpdateSjseq,GetSchedulDate.WebApi.common.kdsvc")
+                .cookie(Cookie.getCookStr()).body(formStr).execute();
         return formResponse.body();
 
     }

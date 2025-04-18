@@ -60,4 +60,7 @@ public class HdModel {
 
     @JSONField(name = "F_Oper",ordinal = 9)
     private List<HashMap<String, String>> Oper;
+
+    @JSONField(name = "F_DB",ordinal = 10)
+    private String F_DB;
 }

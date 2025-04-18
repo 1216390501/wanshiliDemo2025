@@ -136,7 +136,12 @@ public class Vue3Controller {
         Vue3ResponseData stringVue3ResponseData = SelectForm.SetOperStatusData(SetOperStatusData);
         return (JSONObject) JSON.toJSON(stringVue3ResponseData);
     }
-
+    /*OCR自动汇报*/
+    @PostMapping("Oper/AutomaticReportOCR")
+    public Vue3ResponseData autoReportOCR(@RequestBody JSONObject ocrDate) {
+        Vue3ResponseData stringVue3ResponseData = SelectForm.AutomaticReportOCR(ocrDate);
+        return stringVue3ResponseData;
+    }
     @GetMapping("Oper/setIsneedfinish")
     public JSONObject Status(@RequestParam String entryid,@RequestParam String userName,@RequestParam Boolean isneed) {
 
@@ -150,7 +155,7 @@ public class Vue3Controller {
         ApiResponse apiResponse = Vue3SaveForm.SaveHdServer(hdParam);
         return apiResponse;
     }
-    //前道
+    //前道开工
     @PostMapping("save/qdData")
     public ApiResponse SaveQD(@RequestBody JSONObject qdParam) {
 
@@ -160,9 +165,17 @@ public class Vue3Controller {
 
     //前道完工
     @GetMapping("save/endqdData")
-    public Vue3ResponseData EndqdData(@RequestParam String FDetailID) {
+    public Vue3ResponseData EndqdData(@RequestParam String FDetailID,@RequestParam String processPlanNo) {
 
-        Vue3ResponseData stringVue3ResponseData = SelectForm.EndqdData(FDetailID);
+        Vue3ResponseData stringVue3ResponseData = Vue3SaveForm.EndqdData(FDetailID,processPlanNo);
+        return stringVue3ResponseData;
+    }
+
+    //上道修改排序序号
+    @GetMapping("save/updateSjseq")
+    public Vue3ResponseData updateSjseq(@RequestParam String FDetailID,@RequestParam String sjseq) {
+
+        Vue3ResponseData stringVue3ResponseData = Vue3SaveForm.updateSjseq(FDetailID,sjseq);
         return stringVue3ResponseData;
     }
 

@@ -251,6 +251,9 @@ function checkEnter(event, barCode) {
 
 function selectBarCode(){//获取条形码信息
     $('#myButton').prop('disabled', false).removeClass('disabled');
+    $('#addRow').prop('disabled', false).removeClass('disabled');
+    $('#killRow').prop('disabled', false).removeClass('disabled');
+    $('#deleteRow').prop('disabled', false).removeClass('disabled');
     valitatorFlag=true;
     var currentDate = new Date();
 
@@ -827,6 +830,9 @@ function saveCheckList(){//提交校验
                     isSaveValidate=false;
                     alert("请检查所有卷是否检验");
                     $('#myButton').prop('disabled', false).removeClass('disabled');
+                    $('#addRow').prop('disabled', false).removeClass('disabled');
+                    $('#killRow').prop('disabled', false).removeClass('disabled');
+                    $('#deleteRow').prop('disabled', false).removeClass('disabled');
                     break;
                 }
             }
@@ -852,6 +858,46 @@ function saveCheckList(){//提交校验
     var checkListCdArray = [];
     // 遍历每一行
     var flagmi=true;
+
+
+    // 获取所有的 tr 元素
+    const subrows = document.querySelectorAll('#sub-table-body tr');
+
+// 创建一个对象来存储编码和对应的数量
+    const codeCounts = {};
+
+    subrows.forEach(subrow => {
+        // 获取当前行的 tab-content 单元格
+        const tabContentCell = subrow.querySelector('.tab-content');
+
+        // 检查是否存在 tab-content 单元格
+        if (tabContentCell) {
+            const code = tabContentCell.textContent.trim();
+
+            // 如果编码已经存在于对象中，则计数加 1；否则初始化为 1
+            if (codeCounts[code]) {
+                codeCounts[code]++;
+            } else {
+                codeCounts[code] = 1;
+            }
+        }
+    });
+
+    for (const [code, count] of Object.entries(codeCounts)) {
+        console.log(`编码 ${code}: ${count} 行`);
+        // 判断是否大于 40
+        if (count > 40) {
+                alert("疵点总数量不能超过40个！")
+                return;
+        }
+    }
+
+
+    // var rowCount = $("#sub-table-body tr").length;
+    // if (rowCount>40){
+    //     alert("疵点总数量不能超过40个！")
+    //     return;
+    // }
     $("#table-body tr").each(function() {//table-body表单的分录行tr
         var meter = $(this).find("td:eq(0)").text();//第一个字段
         var seq = $(this).find("td:eq(1)").text();
@@ -993,6 +1039,9 @@ function saveCheckList(){//提交校验
     if(checkNumber !== "" && flagmi && isSaveValidate) {
         // 锁定按钮
         $('#myButton').prop('disabled', true).addClass('disabled');
+        $('#addRow').prop('disabled', true).addClass('disabled');
+        $('#killRow').prop('disabled', true).addClass('disabled');
+        $('#deleteRow').prop('disabled', true).addClass('disabled');
         console.log('上传数据包：'+JSON.stringify(checkList));
         $.ajax({
             type: "post",
@@ -1034,18 +1083,27 @@ function saveCheckList(){//提交校验
                                 alert("ajax连接异常：" + msg);
                                 // 解锁按钮并删除样式类
                                 $('#myButton').prop('disabled', false).removeClass('disabled');
+                                $('#addRow').prop('disabled', false).removeClass('disabled');
+                                $('#killRow').prop('disabled', false).removeClass('disabled');
+                                $('#deleteRow').prop('disabled', false).removeClass('disabled');
                             }
                         });
                     }
                 } else {
                     var errors = data["Result"]["ResponseStatus"]["Errors"][0]["Message"]
                     $('#myButton').prop('disabled', false).removeClass('disabled');
+                    $('#addRow').prop('disabled', false).removeClass('disabled');
+                    $('#killRow').prop('disabled', false).removeClass('disabled');
+                    $('#deleteRow').prop('disabled', false).removeClass('disabled');
                     alert(errors);
                 }
             },
             error: function (msg) {
                 alert("ajax连接异常：" + msg);
                 $('#myButton').prop('disabled', false).removeClass('disabled');
+                $('#addRow').prop('disabled', false).removeClass('disabled');
+                $('#killRow').prop('disabled', false).removeClass('disabled');
+                $('#deleteRow').prop('disabled', false).removeClass('disabled');
             }
         });
     }
@@ -1094,7 +1152,9 @@ function clearData() {
     $('#myButton').prop('disabled', false).removeClass('disabled');
     $("#myButton").prop("disabled", false);
     // 解锁按钮
-    $('#killRow').prop('disabled', false);
+    $('#killRow').prop('disabled', false).removeClass('disabled');
+    $('#addRow').prop('disabled', false).removeClass('disabled');
+    $('#deleteRow').prop('disabled', false).removeClass('disabled');
     //$("#killRow").prop("disabled", false);
     addRow.disabled = false; // 启用按钮
     const disable1 = $("#disable1");//jquery写法 id选择器
@@ -1641,6 +1701,7 @@ killRow.addEventListener("click", function() {
         })
 
     });
+
     //疵点列表
     $("#sub-table-body tr").each(function() {//table-body表单的分录行tr
         cdname = $(this).find("td:eq(0)").text();//疵点名称
@@ -1758,6 +1819,8 @@ killRow.addEventListener("click", function() {
 });
 //新增卷
 addRow.addEventListener("click", function() {
+
+
     // console.log("设置前的flog1:"+flog1+"flog2:"+flog2+"flog3:"+flog3);
     addRow.disabled = true;  // 禁用按钮
     tab1.click();
@@ -2457,9 +2520,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
 
 
@@ -2485,9 +2552,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
                         // else
                         // {
@@ -2506,9 +2577,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
                         // else
                         // {
@@ -2528,9 +2603,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
                             fillCurrentTable(eveData);
                             calculateSum();
@@ -2548,9 +2627,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
                             fillCurrentTable(eveData);
                             calculateSum();
@@ -2572,9 +2655,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
                         // else
                         // {
@@ -2594,9 +2681,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
                         // else
                         // {
@@ -2616,9 +2707,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
                         // else
                         // {
@@ -2638,9 +2733,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
                         // else
                         // {
@@ -2660,9 +2759,13 @@ function openHistoryPopup() {
                             popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                             $("#myButton").prop("disabled", true);
                             $("#killRow").prop("disabled", true);
+                            $('#addRow').prop("disabled", true);
+                            $('#deleteRow').prop("disabled", true);
                         }else{
                             $("#myButton").prop("disabled", false);
                             $("#killRow").prop("disabled", false);
+                            $('#addRow').prop("disabled", false);
+                            $('#deleteRow').prop("disabled", false);
                         };
                         // else
                         // {
@@ -2682,9 +2785,13 @@ function openHistoryPopup() {
                                 popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                                 $("#myButton").prop("disabled", true);
                                 $("#killRow").prop("disabled", true);
+                                $('#addRow').prop("disabled", true);
+                                $('#deleteRow').prop("disabled", true);
                             }else{
                                 $("#myButton").prop("disabled", false);
                                 $("#killRow").prop("disabled", false);
+                                $('#addRow').prop("disabled", false);
+                                $('#deleteRow').prop("disabled", false);
                             };
                             // else
                             // {
@@ -2704,9 +2811,13 @@ function openHistoryPopup() {
                                 popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                                 $("#myButton").prop("disabled", true);
                                 $("#killRow").prop("disabled", true);
+                                $('#addRow').prop("disabled", true);
+                                $('#deleteRow').prop("disabled", true);
                             }else{
                                 $("#myButton").prop("disabled", false);
                                 $("#killRow").prop("disabled", false);
+                                $('#addRow').prop("disabled", false);
+                                $('#deleteRow').prop("disabled", false);
                             };
                             // else
                             // {
@@ -2726,9 +2837,13 @@ function openHistoryPopup() {
                                 popup.alert(deepBlueRows[1].textContent + "的单据不允许修改！");
                                 $("#myButton").prop("disabled", true);
                                 $("#killRow").prop("disabled", true);
+                                $('#addRow').prop("disabled", true);
+                                $('#deleteRow').prop("disabled", true);
                             }else{
                                 $("#myButton").prop("disabled", false);
                                 $("#killRow").prop("disabled", false);
+                                $('#addRow').prop("disabled", false);
+                                $('#deleteRow').prop("disabled", false);
                             };
                             // else
                             // {
@@ -2880,8 +2995,8 @@ function openHistoryPopup() {
 function fillCurrentTable(details) {
     valitatorFlag=false;
     // 解锁按钮
-    $('#killRow').prop('disabled', false);
-    addRow.disabled = false; // 启用按钮
+    // $('#killRow').prop('disabled', false);
+    // addRow.disabled = false; // 启用按钮
     tbody.innerHTML = ""; // 清空表格内容
     subTbody.innerHTML = ""; // 清空表格内容
     // var checkNumber = document.getElementById("checkNumber");
@@ -3304,40 +3419,6 @@ function fillCurrentTable(details) {
     });
 }
 
-// // 获取显示区域元素
-// var barcodeDisplay = document.getElementById("barcodeDisplay");
-//
-// // 初始化变量
-// var scannedData = "";
-// var scanTimeout;
-//
-// // 监听键盘按键事件
-// document.addEventListener("keydown", function(event) {
-//     // 清除之前的超时计时
-//     clearTimeout(scanTimeout);
-//
-//     // 获取按下的键
-//     var key = event.key;
-//
-//     // 排除特殊键，如功能键等
-//     if (key.length === 1) {
-//         // 追加按键到扫描数据
-//         scannedData += key;
-//
-//         // 设置超时，判断扫描完成
-//         scanTimeout = setTimeout(function() {
-//             displayScannedData(scannedData);
-//             scannedData = ""; // 清除扫描数据
-//         }, 100); // 超时时间根据扫码枪的速度进行调整
-//     }
-// });
-//
-// // 显示扫描到的条码数据
-// function displayScannedData(data) {
-//     barcodeDisplay.textContent = "Scanned Barcode: " + data;
-//     // 这里你可以将数据发送到后端进行进一步处理
-// }
-
 $.ajax({
     type: "get",
     url: "check/checker2",
@@ -3560,7 +3641,7 @@ function openRecordCD() {
         var buttonSBJ = popupDocument.createElement("button");
         buttonSBJ.className = "btn button_btn btn-info margin";
         buttonSBJ.type = "button";
-        buttonSBJ.textContent = "色不均";
+        buttonSBJ.textContent = "色不匀";
         buttonSBJ.addEventListener("click",function () {
             setNumberInput(buttonSBJ);
         });

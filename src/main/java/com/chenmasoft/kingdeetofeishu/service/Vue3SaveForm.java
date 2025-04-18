@@ -1,14 +1,13 @@
 package com.chenmasoft.kingdeetofeishu.service;
 
 import com.alibaba.druid.support.json.JSONUtils;
+import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONArray;
 import com.alibaba.fastjson.JSONObject;
 import com.chenmasoft.kingdeetofeishu.apiRequst.KingdeeApi;
 import com.chenmasoft.kingdeetofeishu.dao.entity.ApiResponse;
-import com.chenmasoft.kingdeetofeishu.pojo.formPojo.DataEntity;
-import com.chenmasoft.kingdeetofeishu.pojo.formPojo.Form;
-import com.chenmasoft.kingdeetofeishu.pojo.formPojo.HdModel;
-import com.chenmasoft.kingdeetofeishu.pojo.formPojo.QdModel;
+import com.chenmasoft.kingdeetofeishu.dao.entity.Vue3ResponseData;
+import com.chenmasoft.kingdeetofeishu.pojo.formPojo.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -31,12 +30,13 @@ public class Vue3SaveForm {
     @Autowired
     private KingdeeApi kingdeeApi;
     @Autowired
-    private KingdeeFormSaveSoso kingdeeFormSaveSoso;
+    private Vue3SelectForm selectForm;
+
 
     public ApiResponse SaveHdServer(JSONObject hdParam) {
         String code = hdParam.get("code").toString();//工艺代码
         String selectedGX = hdParam.get("selectedGX").toString();//工序名称ABC
-        Boolean isCloth = (Boolean)hdParam.get("isCloth");//是否坯布
+        String isCloth = hdParam.get("isCloth").toString();//是否坯布
         JSONArray operators = hdParam.getJSONArray("operators");//操作工number
         String speed = hdParam.get("speed").toString();//速度
         String selectedMachine = hdParam.get("selectedMachine").toString();//设备
@@ -68,7 +68,7 @@ public class Vue3SaveForm {
             case "A"://
 
                 hdModel.setSteamDuration(this.toBigDecimal(steamDuration, new BigDecimal(0)));
-                hdModel.setIscloth(isCloth);
+                hdModel.setF_DB(isCloth);
                 break;
             case "B":
                 hdModel.setCode(code);
@@ -103,6 +103,8 @@ public class Vue3SaveForm {
     }
     //前道数据
     public ApiResponse SaveQdServer(JSONObject hdParam) {
+        ApiResponse apiResponse = new ApiResponse();
+
         String json = JSONUtils.toJSONString(hdParam);
         log.info("前道接口json："+json);
         String selectedGX = hdParam.get("selectedGX").toString();//工序名称ABCD
@@ -119,7 +121,14 @@ public class Vue3SaveForm {
 
         String detailId = hdParam.get("detailId").toString();//detailId
         String fId = hdParam.get("fId").toString();//fId
+        JSONArray bills = selectForm.selectQDisexist(processPlanNo);
+        if(bills.size()>0){
 
+            apiResponse.setCode(404);
+            apiResponse.setData("操作失败");
+            apiResponse.setMessage("工序计划号为："+processPlanNo+"的数据已开工，无法执行开工操作");
+            return apiResponse;
+        }
 
         Date date = new Date();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss");
@@ -158,7 +167,6 @@ public class Vue3SaveForm {
         qdModel.setDate(dateString);
         JSONObject resultSaveJson = kingdeeApi.kingdeeSave(form);
         JSONObject jsonObject = resultSaveJson.getJSONObject("Result").getJSONObject("ResponseStatus");
-        ApiResponse apiResponse = new ApiResponse();
         if (jsonObject.getBoolean("IsSuccess")) {
             log.info("前道数据" + form.toString() + "保存成功");
             apiResponse.setCode(0);
@@ -174,7 +182,51 @@ public class Vue3SaveForm {
         return apiResponse;
     }
 
+    //前道完工
+    public Vue3ResponseData<String> EndqdData(String FDetailID,String processPlanNo) {
+        Vue3ResponseData<String> stringVue3ResponseData = new Vue3ResponseData<>();
 
+        JSONArray bills = selectForm.selectQDisexist(processPlanNo);
+        if(bills.size()==0){//没查到开工状态单据
+            stringVue3ResponseData.setCode(404);
+            stringVue3ResponseData.setData("false");
+            stringVue3ResponseData.setMessage("工序计划号为："+processPlanNo+"的数据未开工");
+            return stringVue3ResponseData;
+        }
+        String endqdDataResult = kingdeeApi.SetHDfinish(FDetailID);
+        JSONObject jsonObject = JSON.parseObject(endqdDataResult);
+        if (jsonObject.getLong("code")==0){
+            stringVue3ResponseData.setCode(0);
+            stringVue3ResponseData.setData(jsonObject.getString("data"));
+            stringVue3ResponseData.setMessage(jsonObject.getString("message"));
+
+        } else {
+            stringVue3ResponseData.setCode(404);
+            stringVue3ResponseData.setData("false");
+            stringVue3ResponseData.setMessage(jsonObject.getString("message"));
+        }
+        return stringVue3ResponseData;
+    }
+
+    //上道修改排序序号
+    public Vue3ResponseData<String> updateSjseq(String FDetailID,String sjseq) {
+        Vue3ResponseData<String> stringVue3ResponseData = new Vue3ResponseData<>();
+
+
+        String endqdDataResult = kingdeeApi.updateSjseq(FDetailID,sjseq);
+        JSONObject jsonObject = JSON.parseObject(endqdDataResult);
+        if (jsonObject.getLong("code")==0){
+            stringVue3ResponseData.setCode(0);
+            stringVue3ResponseData.setData(jsonObject.getString("data"));
+            stringVue3ResponseData.setMessage(jsonObject.getString("message"));
+
+        } else {
+            stringVue3ResponseData.setCode(404);
+            stringVue3ResponseData.setData("false");
+            stringVue3ResponseData.setMessage(jsonObject.getString("message"));
+        }
+        return stringVue3ResponseData;
+    }
 
     /**
      * 将字符串安全地转换为BigDecimal。

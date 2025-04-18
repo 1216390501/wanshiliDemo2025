@@ -59,6 +59,7 @@ public class SelectForm2 {
         JSONArray jaData = JSON.parseArray(barCodeJson);
         return jaData;
     }
+
     public JSONArray selectgxjhdata(String code) {
         ExecuteBillQuery executeBillQuery=new ExecuteBillQuery();
         executeBillQuery.setFormId("SFC_OperationPlanning");

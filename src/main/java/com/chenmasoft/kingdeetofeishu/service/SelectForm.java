@@ -25,8 +25,7 @@ import java.util.List;
 public class SelectForm {
     @Autowired
     private KingdeeApi kingdeeApi;
-    @Autowired
-    private KingdeeFormSaveSoso kingdeeFormSaveSoso;
+
 
     public JSONArray selectBar_Code(String code) {
         ExecuteBillQuery executeBillQuery=new ExecuteBillQuery();
@@ -101,7 +100,7 @@ public class SelectForm {
         ExecuteBillQuery executeBillQuery=new ExecuteBillQuery();
         executeBillQuery.setFormId("BD_OPERATOR");
         executeBillQuery.setFieldKeys("FStaffId.FNumber,FStaffId.FName");
-        executeBillQuery.setFilterString("FOperatorType = 'ZJY'");
+        executeBillQuery.setFilterString("FOperatorType = 'ZJY' AND FForbiddenStatus=0");
         executeBillQuery.setOrderString("");
         executeBillQuery.setTopRowCount(0);
         executeBillQuery.setStartRow(0);
@@ -117,7 +116,7 @@ public class SelectForm {
         ExecuteBillQuery executeBillQuery=new ExecuteBillQuery();
         executeBillQuery.setFormId("BD_OPERATOR");
         executeBillQuery.setFieldKeys("FStaffId.FNumber,FStaffId.FName");
-        executeBillQuery.setFilterString("FOperatorType = 'CPJYY'");
+        executeBillQuery.setFilterString("FOperatorType = 'CPJYY'  AND FForbiddenStatus=0   ");
         executeBillQuery.setOrderString("");
         executeBillQuery.setTopRowCount(0);
         executeBillQuery.setStartRow(0);
@@ -227,6 +226,8 @@ public class SelectForm {
         return jaData;
     }
 
+
+
     public JSONArray selectBPCheck_ListDetails(String FBillNo) {
         ExecuteBillQuery executeBillQuery=new ExecuteBillQuery();
         executeBillQuery.setFormId("QM_InspectBill");
@@ -261,6 +262,8 @@ public class SelectForm {
         JSONArray jaData = JSON.parseArray(barCodeJson);
         return jaData;
     }
+
+
 
     public JSONArray selectFDefectDetail(String FBillNo) {
         ExecuteBillQuery executeBillQuery=new ExecuteBillQuery();

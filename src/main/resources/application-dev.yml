@@ -8,17 +8,20 @@ feishu:
   approval_code_reimbursement:
   approval_code_payment:
 kingdee:
-  acctId: 660548d1eca50c #0320
+  acctId: 6426d47ba9ad91 #0212
+  #  660548d1eca50c 0320
   #  acctId: 6426d47ba9ad91  0330
   #  acctId: 64d9fa076361aa  0814
   #  acctId: 65322629ded3a9  1019
 
   #  username: SystemInte
   #  password: SystemInte2023 #1019
-  username: Administrator
-  password: kingdee@123
+#  username: Administrator
+#  password: kingdee@123
+  username: 赵水江
+  password: Aa1216390501*
   lcid: 2052
-  serverurl: http://localhost//k3cloud/
+  serverurl: http://172.16.100.161//k3cloud/
 #spring:
 #  datasource:
 #    dynamic:

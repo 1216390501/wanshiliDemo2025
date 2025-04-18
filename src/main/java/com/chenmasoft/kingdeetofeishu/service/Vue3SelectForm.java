@@ -15,7 +15,10 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.List;
 
 @Service
 @Slf4j
@@ -23,8 +26,7 @@ public class Vue3SelectForm {
 
         @Autowired
         private KingdeeApi kingdeeApi;
-        @Autowired
-        private KingdeeFormSaveSoso kingdeeFormSaveSoso;
+
 
         public JSONArray selectDate(String code) {
             ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
@@ -49,7 +51,7 @@ public class Vue3SelectForm {
             ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
             executeBillQuery.setFormId("PLM_ENG_EQUIPMENT");
             executeBillQuery.setFieldKeys("FName,FNumber");//
-            executeBillQuery.setFilterString("");
+            executeBillQuery.setFilterString("FForbidStatus='A' AND FDocumentStatus ='C'");
             executeBillQuery.setOrderString("");
             executeBillQuery.setTopRowCount(0);
             executeBillQuery.setStartRow(0);
@@ -125,7 +127,7 @@ public class Vue3SelectForm {
         ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
         executeBillQuery.setFormId("BOS_ASSISTANTDATA_DETAIL");
         executeBillQuery.setFieldKeys("FNumber,FDataValue");//
-        executeBillQuery.setFilterString("FID='64b77b1367c858'");
+        executeBillQuery.setFilterString("FID='64b77b1367c858' AND FForbidStatus='A' AND FDocumentStatus ='C'");
         executeBillQuery.setOrderString("");
         executeBillQuery.setTopRowCount(0);
         executeBillQuery.setStartRow(0);
@@ -160,7 +162,7 @@ public class Vue3SelectForm {
         ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
         executeBillQuery.setFormId("PLM_ENG_EQUIPMENT");
         executeBillQuery.setFieldKeys("FName,FNumber");//
-        executeBillQuery.setFilterString("");
+        executeBillQuery.setFilterString(" FForbidStatus='A' AND FDocumentStatus ='C'");
         executeBillQuery.setOrderString("");
         executeBillQuery.setTopRowCount(0);
         executeBillQuery.setStartRow(0);
@@ -180,12 +182,12 @@ public class Vue3SelectForm {
         data.put("ddlx", ddlx);
         data.put("sccj", sccj);
         data.put("pcgx", pcgx);
-
         // 创建一个外部的JSON对象，并将data对象放入
         JSONObject result = new JSONObject();
         result.put("data", data);
         JSONObject jsonNode = new JSONObject();
         try {
+
             String resultData = kingdeeApi.kingdeeDiyAPI(result);
 
             JSONObject jsonObject = JSON.parseObject(resultData);
@@ -229,9 +231,18 @@ public class Vue3SelectForm {
         result.put("data", data);
         JSONObject jsonNode = new JSONObject();
         try {
-            String resultData = kingdeeApi.kingdeeDiyAPI2(result);
 
-            JSONObject jsonObject = JSON.parseObject(resultData);
+            String resultData="";
+            log.info("pcgx工序" + pcgx);
+
+            if("上浆".equals(pcgx)) {
+                resultData = kingdeeApi.kingdeeDiyAPI2(result);
+
+            }else {
+                resultData = kingdeeApi.kingdeeDHAPI(result);
+            }
+
+                JSONObject jsonObject = JSON.parseObject(resultData);
             int code = jsonObject.getInteger("code");
             if (code!=0){
                 jsonNode.put("code", 404);
@@ -312,6 +323,27 @@ public class Vue3SelectForm {
         }
         return stringVue3ResponseData;
     }
+    public Vue3ResponseData<String> AutomaticReportOCR(JSONObject ocrDate) {
+
+        Vue3ResponseData<String> stringVue3ResponseData = new Vue3ResponseData<>();
+//        String selectedGX = ocrDate.get("selectedGX").toString();
+//        List<String> operators = (List<String>) ocrDate.get("operators");
+//        Integer speed = ocrDate.get("speed") == null || ocrDate.get("speed").toString().isEmpty() ? null : Integer.parseInt(ocrDate.get("speed").toString());
+//        Integer tension = ocrDate.get("tension") == null || ocrDate.get("tension").toString().isEmpty() ? null : Integer.parseInt(ocrDate.get("tension").toString());
+//        Integer wind = ocrDate.get("wind") == null || ocrDate.get("wind").toString().isEmpty() ? null : Integer.parseInt(ocrDate.get("wind").toString());
+//        Integer steamDuration = Integer.parseInt(ocrDate.get("steamDuration").toString());
+//        String code = ocrDate.get("code").toString();
+//        String isCloth = ocrDate.get("isCloth").toString();
+//        String selectedMachine = ocrDate.get("selectedMachine").toString();
+//        String processPlanNostr = ocrDate.get("processPlanNostr").toString();
+
+        String apiResult = kingdeeApi.AutomaticReportAPI( ocrDate);
+        JSONObject jsonObject = JSON.parseObject(apiResult);
+        stringVue3ResponseData.setCode(jsonObject.getInteger("code"));
+        stringVue3ResponseData.setData(jsonObject.getString("data"));
+        stringVue3ResponseData.setMessage(jsonObject.getString("message"));
+        return stringVue3ResponseData;
+    }
     public Vue3ResponseData<String> SetIsneedfinish(String entryid,String userName,Boolean isneed) {
         Vue3ResponseData<String> stringVue3ResponseData = new Vue3ResponseData<>();
         ExecuteBillQuery executeBillQuery = new ExecuteBillQuery();
@@ -370,21 +402,23 @@ public class Vue3SelectForm {
         return stringVue3ResponseData;
     }
 
-    //前道数据
-    public Vue3ResponseData<String> EndqdData(String FDetailID) {
-        String endqdDataResult = kingdeeApi.SetHDfinish(FDetailID);
-        JSONObject jsonObject = JSON.parseObject(endqdDataResult);
-        Vue3ResponseData<String> stringVue3ResponseData = new Vue3ResponseData<>();
-        if (jsonObject.getLong("code")==0){
-            stringVue3ResponseData.setCode(0);
-            stringVue3ResponseData.setData(jsonObject.getString("data"));
-            stringVue3ResponseData.setMessage(jsonObject.getString("message"));
 
-        } else {
-            stringVue3ResponseData.setCode(404);
-            stringVue3ResponseData.setData("false");
-            stringVue3ResponseData.setMessage(jsonObject.getString("message"));
-        }
-        return stringVue3ResponseData;
+
+    //查询前道重复数据
+    public JSONArray selectQDisexist(String GXno) {
+        ExecuteBillQuery executeBillQuery=new ExecuteBillQuery();
+        executeBillQuery.setFormId("VPRD_frontData");
+        executeBillQuery.setFieldKeys("FID");
+        executeBillQuery.setFilterString("F_GXno='"+GXno+"' AND F_status='A'");
+        executeBillQuery.setOrderString("");
+        executeBillQuery.setTopRowCount(0);
+        executeBillQuery.setStartRow(0);
+        executeBillQuery.setLimit(1000);
+        Form form =new Form();
+        form.setFormid("VPRD_frontData");
+        form.setData(executeBillQuery);
+        String barCodeJson = kingdeeApi.kingdeeExecuteBillQuery(form);
+        JSONArray jaData = JSON.parseArray(barCodeJson);
+        return jaData;
     }
 }

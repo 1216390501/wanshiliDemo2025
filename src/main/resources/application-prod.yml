@@ -10,8 +10,10 @@ feishu:
   approval_code_payment:
 kingdee:
   acctId: 63a94498b33d26
-  username: Administrator
-  password: kingdee@123
+  username: SystemInte
+  password: SystemInte2023
+#    username: Administrator
+#  password: kingdee@123
   lcid: 2052
   serverurl: http://localhost//k3cloud/
 
