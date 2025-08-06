@@ -86,6 +86,21 @@ function calculateSum() {
 
 }
 
+$(document).ready(function () {
+    // 表格点击事件
+    $("#mainTable").on("click", "td", function () {
+        var clickedCells = document.getElementsByClassName("clicked");
+        let beforevalue = clickedCells[2].textContent;
+        console.log("beforevalue:"+beforevalue)
+        // 判断是否是“返修”，并锁定下拉框
+        if (beforevalue.includes("repair")) {
+            $("#isPass").prop("disabled", true);
+        } else {
+            $("#isPass").prop("disabled", false);
+        }
+    });
+});
+
 var previousValue1="";
 $("#isPass").on("change", function(event) {//jquery的监听
     var tflx=document.getElementById('dropType').value
@@ -93,12 +108,22 @@ $("#isPass").on("change", function(event) {//jquery的监听
     // if(tflx==='委外') {
         var selectedOption = $(this).val(); // 获取选择的选项值
         var clickedCells = document.getElementsByClassName("clicked");
-        if (previousValue1 != "" && selectedOption !== "返修") {
-            alert("返修数据请先删除再新增卷!");
-            $("#isPass").val("返修");
-            var previousValue = "";
+    let beforevalue = clickedCells[2].textContent;//改变前的值
+
+    // console.log("previousValue1:"+previousValue1)
+    // console.log("selectedOption:"+selectedOption)
+    //     if (previousValue1 != "" && selectedOption === "返修") {
+    //         alert("返修数据请先删除再新增卷!");
+    //         $("#isPass").val("返修");// 是设置该下拉框的值为 "返修"
+    //         var previousValue = "";
+    //     }
+    console.log("selectedOption:"+selectedOption)
+    console.log("beforevalue:"+beforevalue)
+        if (selectedOption.includes("返修")) {
+            $("#isPass").prop("disabled", true);
+        } else {
+            $("#isPass").prop("disabled", false);
         }
-        let beforevalue = clickedCells[2].textContent;//改变前的值
         previousValue1 = "";
         if (selectedOption === "返修" && clickedCells.length > 0) {
             previousValue1 = clickedCells[2].textContent;
@@ -4729,11 +4754,20 @@ function printAll() {
         // "<label class=\"margin sizelabel\"><i class=\"iconfontSmall3 \">辅助属性：" + $("#color").val() + "</i></label>" +
         // "</div>"+
         "<div class=\"block9\">" +
+        // "<div class=\"row9\" style=\"display: flex;\">" +
         "<label class=\"margin sizelabel\" id=\"scdd\"><i class=\"iconfontSmall3 \">生产订单：" + scdd + "</i></label>" +
-        "<label class=\"margin sizelabel\" id=\"kehu\"><i class=\"iconfontSmall3 \">客户：" + kehu + "</i></label><br>" +
+        "<label class=\"margin sizelabel\" id=\"kehu\"><i class=\"iconfontSmall3 \">客户：" + kehu + "</i></label>" +
+        "<label class=\"margin sizelabel\"><i class=\"iconfontSmall3 \">检验员：" + $('#checker option:selected').text() + "</i></label><br>" +
+        // "</div>" +
+
+        // "<div class=\"row9\" style=\"display: flex;\">" +
         "<label class=\"margin sizelabel\"><i class=\"iconfontSmall3 \">花型描述：" + $("#flNote").val() + "</i></label>" +
         "<label class=\"margin sizelabel\"><i class=\"iconfontSmall3 \">花号：" + $("#flNumber").val() + "</i></label><br>" +
+        // "</div>" +
+
         "<label class=\"margin sizelabel\" id=\"sltzd\"><i class=\"iconfontSmall3 \">收料通知单编号：" + sltzd + "</i></label>" +
+        "<label class=\"margin sizelabel\"><i class=\"iconfontSmall3 \">计划跟踪号：" + $("#salOrderBillNo").val() + "</i></label>" +
+
         "<label class=\"margin sizelabel\" id=\"datepart\"><i class=\"iconfontSmall3 \">日期：" + datepart + "</i></label><br>" +
         "<label class=\"margin sizelabel\"><i class=\"iconfontSmall3\">品号：" + $("#materialNumber").val() + "</i></label>" +
         "<label class=\"margin sizelabel\"><i class=\"iconfontSmall3\">品名：" + $("#materialName").val() + "</i></label><br>" +

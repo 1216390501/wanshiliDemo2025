@@ -219,7 +219,7 @@ body2
 .center, .align-center {text-align: center!important;}
 .block{display: block;height: 40px;}
 .block2{display: block;height: 25px;}
-.block9{display: block;height: 185px;}
+.block9{display: block;}
 .dyblock{display: block; height: 50px; /* 设置合适的高度值 */}
 .clicked {
     background-color: #98e4fc; /* 单击时的背景颜色 */

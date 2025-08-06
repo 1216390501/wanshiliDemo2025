@@ -45,12 +45,15 @@
 }
 .iconfontSmall3 {
   font-family:"黑体","微软雅黑";
-  font-size:20px;
+  font-size:16px;
   font-style:normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-weight: bold; /* 设置为粗体 */
   color: black; /* 设置为黑色 */
+}
+.margin-bottoms{
+  display: flex;
 }
 .iconfontSmall1 {
   font-family:"黑体","微软雅黑";

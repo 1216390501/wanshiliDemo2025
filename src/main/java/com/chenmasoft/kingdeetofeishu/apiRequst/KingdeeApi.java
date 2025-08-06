@@ -370,7 +370,18 @@ public class KingdeeApi {
         return formResponse.body();
 
     }
+    public String SetKGstatus(String entryId,String isneed){
+        login();
+        JSONObject Json = new JSONObject();
+        Json.put("entryId", entryId);
+        Json.put("needkg", isneed);
+        String formStr=JSON.toJSONString(Json);
+        HttpResponse formResponse = HttpRequest.post(serverurl+"GetSchedulDate.WebApi.DemoWebApiService.SetKGstatus,GetSchedulDate.WebApi.common.kdsvc")
+                .cookie(Cookie.getCookStr()).body(formStr).execute();
+        log.info("金蝶反写回传json: "+formResponse.body());
+        return formResponse.body();
 
+    }
 }
 
 

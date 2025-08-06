@@ -166,9 +166,11 @@ public class Vue3SaveForm {
         qdModel.setSrcentryfid(detailId);
         qdModel.setDate(dateString);
         JSONObject resultSaveJson = kingdeeApi.kingdeeSave(form);
+        kingdeeApi.SetKGstatus(detailId,"1");
         JSONObject jsonObject = resultSaveJson.getJSONObject("Result").getJSONObject("ResponseStatus");
         if (jsonObject.getBoolean("IsSuccess")) {
             log.info("前道数据" + form.toString() + "保存成功");
+
             apiResponse.setCode(0);
             apiResponse.setData(jsonObject);
             apiResponse.setMessage("成功");
@@ -194,6 +196,7 @@ public class Vue3SaveForm {
             return stringVue3ResponseData;
         }
         String endqdDataResult = kingdeeApi.SetHDfinish(FDetailID);
+        String setKGstatus = kingdeeApi.SetKGstatus(FDetailID, "0");
         JSONObject jsonObject = JSON.parseObject(endqdDataResult);
         if (jsonObject.getLong("code")==0){
             stringVue3ResponseData.setCode(0);
